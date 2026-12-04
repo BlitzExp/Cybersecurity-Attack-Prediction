@@ -6,6 +6,8 @@
 \usepackage[hidelinks]{hyperref}
 \makeatletter
 \newcommand{\tabinput}[1]{\@@input #1 }
+% Keep consecutive floats together on pages devoted to figures and tables.
+\setlength{\@fpsep}{12pt}
 \makeatother
 \setlength{\belowcaptionskip}{6pt}
 \renewcommand{\topfraction}{0.9}
@@ -39,9 +41,11 @@ The second question concerns the information available when a single alert label
 \section{Related Work}
 \label{sec:related-work}
 
-Table~\ref{tab:related-comparison} compares studies that address traffic classification, fusion of model outputs, and uncertainty estimation across application domains. On the CIC-BCCC-NRC IoMT-2024 release, Sasi et al.~\cite{sasi2025} combined convolutional and recurrent layers with self-attention, Mondal et al.~\cite{mondal2026} distributed detection between devices and edge infrastructure, and ElRushaidat et al.~\cite{elrushaidat2026} compared hierarchical and flat classification. Mohsin and Jony~\cite{mohsin2024} compared individual classifiers on the underlying CICIoMT2024 benchmark.
+The choice of attack labels changes the task an intrusion detector must solve. On CICIoMT2024, Mohsin and Jony~\cite{mohsin2024} evaluated classifiers including random forests and XGBoost at three levels of label detail, from binary detection to identification of individual attack types. ElRushaidat et al.~\cite{elrushaidat2026} examined the same distinction within a classifier by separating detection from attack identification. The hierarchical model missed fewer attacks, but some detected attacks received the wrong type. A correct intrusion alert can therefore conceal an attribution error, a distinction that matters when assessing rare attacks such as MITM.
 
-Fusion can operate across protocols, sensors, or groups of descriptors from a single flow. Abo-Haat and Zuhair~\cite{abohaat2026} combined Wi-Fi and MQTT model outputs for IoMT detection. Valadez-Valverde et al.~\cite{valadezMVSIF} combined anomaly scores from separate isolation forests. In sensor applications, Garcia-Ceja et al.~\cite{garcia2018} used multi-view stacking, and Garcia-Ceja~\cite{garciaceja2024conformal} evaluated conformal fusion through coverage and set size. The present study applies stacked generalization~\cite{wolpert1992} to complementary descriptors from the same flow. A single XGBoost classifier~\cite{chen2016} provides a baseline with access to interactions across all descriptors.
+Other studies have examined which flow descriptors support classification and where the computation can run. Sasi et al.~\cite{sasi2025} derived tabular features from nine traffic datasets and used feature importance to select inputs for a convolutional and recurrent network with self-attention. Mondal et al.~\cite{mondal2026} divided the task between a compact binary detector on the device and an XGBoost classifier at the network edge. The edge classifier achieved 96.22\% multiclass accuracy on the IoMT tabular release. Table~\ref{tab:related-comparison} places these approaches alongside studies that also quantify uncertainty or combine predictions from several views.
+
+Fusion studies differ in what constitutes a view. Abo-Haat and Zuhair~\cite{abohaat2026} used protocol-specific models for Wi-Fi and MQTT traffic and evaluated performance on devices excluded from training. Valadez-Valverde et al.~\cite{valadezMVSIF} combined anomaly scores from separate isolation forests for threat detection. In activity recognition, Garcia-Ceja et al.~\cite{garcia2018} combined sound and accelerometer predictions through stacking. A subsequent sensor-fusion study found that combining views could narrow conformal prediction sets, reducing the number of candidate labels~\cite{garciaceja2024conformal}. Whether separate models offer a similar advantage when all descriptors come from a single network flow remains an empirical question. The comparison below gives the stacked model~\cite{wolpert1992} and the XGBoost baseline~\cite{chen2016} access to the same descriptors.
 
 \begin{table}[htbp]
 \centering
@@ -73,9 +77,9 @@ Present study (José Eduardo Nájera De Anda et al.) & Yes & $\checkmark$ & $\ch
 \end{tabularx}
 \end{table}
 
-Conformal prediction turns classifier scores into sets of plausible labels through ranks on held-out labeled data~\cite{vovk2005}. Jordaney et al.~\cite{jordaney2017} used conformal evaluation to identify low-confidence malware classifications under concept drift. Arepalli et al.~\cite{arepalli2026} applied conformal sets to network intrusion triage and evaluated unseen attacks through a separate novelty analysis. Both studies motivate measuring the workload and error associated with uncertain outputs.
+Security studies have used conformal methods both to detect distribution shifts and to decide which alerts need review. In Android and Windows malware case studies, Jordaney et al.~\cite{jordaney2017} compared new samples with reference data to detect changes that could undermine a deployed classifier. For network intrusion triage, Arepalli et al.~\cite{arepalli2026} reported roughly 90\% marginal coverage while coverage for one class fell to 29.5\%. With class-specific calibration, mean coverage reached at least 89.4\% for every class. A separate evaluation on unseen attack families found that the best-performing novelty score depended on the family. These findings motivate measuring coverage both for rare classes represented in training and for unseen scenarios within a known class.
 
-Under class imbalance, marginal coverage can conceal undercoverage for rare classes. Mondrian conformal prediction stratifies calibration scores by a prespecified partition~\cite{vovk2003}. Ding et al.~\cite{ding2023} examined the trade-off between class-conditional coverage and set size when per-class calibration data are scarce. SMOTE~\cite{chawla2002} can change the decision surface by adding minority examples during fitting. Reserving original calibration flows allows conformity ranks to reflect observed traffic. Probability reliability is a separate property of the underlying classifier and can be assessed with proper scores and reliability diagrams~\cite{guo2017}.
+Class imbalance affects how precisely a conformal threshold can be estimated. A pooled threshold depends mainly on common classes~\cite{vovk2005}, while a Mondrian threshold for a rare label depends on the few calibration observations carrying that label~\cite{vovk2003}. Ding et al.~\cite{ding2023} pooled classes with similar score distributions on image benchmarks and evaluated the trade-off between class coverage and set size. The class-conditional IoMT configurations retain separate thresholds for the six labels and report the number of test flows behind each estimate. SMOTE~\cite{chawla2002} augments only the training data. Reliability diagrams complement the set metrics by showing whether a predicted probability agrees with the observed frequency~\cite{guo2017}.
 
 \section{Dataset}
 \label{sec:dataset}
