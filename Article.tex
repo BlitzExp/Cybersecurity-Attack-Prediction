@@ -28,7 +28,9 @@ Intrusion detectors for the Internet of Medical Things (IoMT) must distinguish r
 \section{Introduction}
 \label{sec:introduction}
 
-A network intrusion detector can achieve high overall accuracy while misclassifying a large share of rare attacks. In an IoMT environment, an attack label can determine whether an operator investigates device impersonation, a network flood, or a misbehaving application. These responses have different costs, particularly when intervention can interrupt clinical communications.
+Clinicians rely on networked patient monitors for timely access to vital signs. A denial-of-service flood can delay readings at a monitoring station, while a man-in-the-middle (MITM) attack can expose or alter readings in transit. In 2025, the U.S. Food and Drug Administration warned that vulnerabilities in two patient monitor models could disrupt monitoring or expose patient data~\cite{fda2025}.
+
+Recognizing the attack family helps a hospital security team decide what to investigate first. A flood alert directs attention to the availability of the monitoring link. Suspected interception also calls the integrity of recent readings into question. A detector can achieve high overall accuracy while repeatedly confusing a rare attack with a common one. Two questions therefore guide the evaluation.
 
 The first question is whether separating timing, volume, and protocol descriptors improves classification over a single tree ensemble trained on all flow descriptors. A matched comparison gives both architectures the same features and training partitions. Macro-F1 measures performance across classes of different sizes, while probability calibration measures how closely confidence scores track observed frequencies.
 
@@ -446,6 +448,12 @@ In \textit{Proceedings of the International Conference on Machine Learning}, 201
 \bibitem{repository}
 \textit{Cybersecurity-Attack-Prediction}. Project repository.
 \url{https://github.com/BlitzExp/Cybersecurity-Attack-Prediction}.
+
+\bibitem{fda2025}
+U.S. Food and Drug Administration.
+Cybersecurity vulnerabilities with certain patient monitors from Contec and Epsimed.
+FDA Safety Communication, January 30, 2025, updated July 2, 2025.
+\url{https://www.fda.gov/medical-devices/safety-communications/cybersecurity-vulnerabilities-certain-patient-monitors-contec-and-epsimed-fda-safety-communication}.
 
 \end{thebibliography}
 
