@@ -9,6 +9,10 @@ __pycache__/
 *.synctex.gz
 /Dataset/
 /Codigo/Model Brains/
+/output/
+/Results/*.csv
+/Results/figures/
+/Results/tables/
 /Results/reproduction/
 /Results/reruns/*.tmp
 /Documentacion/Notas *.docx

@@ -1,7 +1,0 @@
-numpy
-pandas
-xgboost
-scikit-learn
-crepes
-imbalanced-learn
-gc
