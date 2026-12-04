@@ -20,13 +20,15 @@ The reporting command writes the CSVs to `Results/` and creates `Results/figures
 
 ## Reproduce the evaluation
 
-Use Python 3.14. On macOS, XGBoost needs the OpenMP runtime (for example, Homebrew's libomp). The experiment used the project's existing cleaned archive, which is too large for ordinary GitHub files. Put the archive at **Dataset/datasetcleaned.zip** or supply its path using **--archive**. The runner reads the ZIP directly and caches a roughly 1 GB numeric matrix. The required archive SHA-256 is **037d0a76de0542ceed2de99aefffdd76560a1483d010eba22e487b887cdef5f9**. The [dataset publisher](https://www.unb.ca/cic/datasets/tabular-iot-attack-2024.html) describes the original collection. A different archive or cleaning workflow can produce different inputs and results.
+Clone the repository and install the Python 3.14 dependencies from `Codigo/requirements.txt` in a virtual environment. On macOS, XGBoost also needs the OpenMP runtime (for example, Homebrew's `libomp`).
+
+The clone includes the exact cleaned archive used in the experiments, split into three files totaling 214 MiB. On first use, the runner assembles `Dataset/datasetcleaned.zip`, checks its SHA-256, and caches a roughly 1 GB numeric matrix. Allow about 1.5 GiB of working space in addition to Git's history. Use `--archive` to supply an alternate ZIP. The [dataset publisher](https://www.unb.ca/cic/datasets/tabular-iot-attack-2024.html) describes the original collection.
 
     python -m unittest discover -s Codigo -p test_revision.py
     python Codigo/revision.py --jobs 3 --output Results/reproduction/reruns
     python Codigo/revision_report.py --input Results/reproduction/reruns --output Results/reproduction
 
-These commands use the virtual environment from the previous section. The runner skips completed runs in its output directory if the manifest matches. Use **--protocol random --seed 42 --configuration C4** for one matched C4 run or **--protocol grouped** for the two grouped runs. The report command requires the full set of configured runs. To build the paper from a fresh evaluation, pass **--output Results** to the reporting command so the tables and figures land at the paths used by `Article.tex`.
+The runner skips completed runs in its output directory if the manifest matches. Use **--prepare-only** to check that the cloned dataset assembles and loads without training any models. Use **--protocol random --seed 42 --configuration C4** for one matched C4 run or **--protocol grouped** for the two grouped runs. The report command requires the full set of configured runs. To build the paper from a fresh evaluation, pass **--output Results** to the reporting command so the tables and figures land at the paths used by `Article.tex`.
 
 The verified macOS run used the arm64 OpenBLAS wheels for NumPy and SciPy. If the default arm64 wheels fail to import due to an Accelerate symbol, install compatible wheels into the same virtual environment:
 

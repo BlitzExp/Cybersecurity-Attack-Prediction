@@ -7,7 +7,8 @@ __pycache__/
 *.log
 *.out
 *.synctex.gz
-/Dataset/
+/Dataset/*
+!/Dataset/datasetcleaned.zip.part0[1-3]
 /Codigo/Model Brains/
 /output/
 /Results/*.csv

@@ -4,12 +4,15 @@ from hashlib import file_digest
 import json
 import os
 from pathlib import Path
+from shutil import copyfileobj
+from tempfile import NamedTemporaryFile
 from zipfile import ZipFile
 
 import numpy as np
 import pandas as pd
 
 CLASSES = ("Benign", "DDoS", "DoS", "MITM", "MQTT", "Recon")
+BUNDLED_ARCHIVE_SHA256 = "037d0a76de0542ceed2de99aefffdd76560a1483d010eba22e487b887cdef5f9"
 METADATA = {
     "Flow ID", "Flow_ID", "Src IP", "Dst IP", "Source IP", "Destination IP",
     "Timestamp", "Label", "Attack Name", "SimillarHTTP",
@@ -25,6 +28,31 @@ VIEW_KEYWORDS = {
 def digest(path):
     with path.open("rb") as stream:
         return file_digest(stream, "sha256").hexdigest()
+
+
+def bundled_archive(archive):
+    """Use the local ZIP or assemble it from the files tracked in Git."""
+    if archive.is_file():
+        return archive
+
+    parts = [archive.with_suffix(f".zip.part{number:02d}") for number in range(1, 4)]
+    for part in parts:
+        if not part.is_file():
+            raise FileNotFoundError(f"Missing dataset part {part}. Restore it from Git or supply --archive.")
+
+    temporary = NamedTemporaryFile(dir=archive.parent, suffix=".tmp", delete=False)
+    path = Path(temporary.name)
+    try:
+        with temporary:
+            for part in parts:
+                with part.open("rb") as source:
+                    copyfileobj(source, temporary, length=1024 * 1024)
+        if digest(path) != BUNDLED_ARCHIVE_SHA256:
+            raise ValueError("The assembled dataset SHA-256 does not match the recorded experiment archive.")
+        path.replace(archive)
+    finally:
+        path.unlink(missing_ok=True)
+    return archive
 
 
 def feature_views(columns):

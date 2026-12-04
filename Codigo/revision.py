@@ -17,7 +17,7 @@ from sklearn.utils.class_weight import compute_sample_weight
 from threadpoolctl import threadpool_limits
 from xgboost import XGBClassifier
 
-from revision_data import CLASSES, feature_views, load_dataset
+from revision_data import CLASSES, bundled_archive, feature_views, load_dataset
 from revision_metrics import evaluate
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -140,7 +140,8 @@ def fit_predict(x, y, train, evaluate_on, views, config, treatment, seed, jobs):
 
 def run(args):
     config = json.loads(args.config.read_text())
-    x, y, groups, dataset = load_dataset(args.archive, args.cache)
+    archive = args.archive if args.archive is not None else bundled_archive(ROOT / "Dataset/datasetcleaned.zip")
+    x, y, groups, dataset = load_dataset(archive, args.cache)
     if args.prepare_only:
         return
     scenarios = [(s["name"], s["class_id"]) for s in dataset["scenarios"]]
@@ -220,7 +221,7 @@ def run(args):
 
 def main(default_configuration=None):
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--archive", type=Path, default=ROOT / "Dataset/datasetcleaned.zip")
+    parser.add_argument("--archive", type=Path, help="Use a local ZIP in place of the bundled dataset.")
     parser.add_argument("--config", type=Path, default=ROOT / "Codigo/revision.json")
     parser.add_argument("--cache", type=Path, default=ROOT / ".cache/flows")
     parser.add_argument("--output", type=Path, default=ROOT / "Results/reruns")
