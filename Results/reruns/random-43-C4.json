@@ -1,0 +1,2527 @@
+{
+  "protocol": "random",
+  "configuration": "C4",
+  "seed": 43,
+  "partitions": {
+    "train": {
+      "row_ids_sha256": "63691af5a10ad4cd3dd6218eb2d65dfc10b1238163ec208f0319789d7507d49c",
+      "by_class": [
+        20877,
+        3281,
+        1351768,
+        674,
+        383065,
+        370708
+      ],
+      "by_scenario": [
+        20877,
+        1639,
+        1642,
+        1348,
+        1348427,
+        1993,
+        674,
+        228774,
+        152274,
+        613,
+        1404,
+        54681,
+        49,
+        310611,
+        5367
+      ]
+    },
+    "calibration": {
+      "row_ids_sha256": "4aadb02fb132ef115314e1cf8e55462ae9f4e2b7064ed93822f5b444dcd568c4",
+      "by_class": [
+        5219,
+        821,
+        337942,
+        169,
+        95766,
+        92677
+      ],
+      "by_scenario": [
+        5219,
+        416,
+        405,
+        346,
+        337091,
+        505,
+        169,
+        56869,
+        38386,
+        147,
+        364,
+        13755,
+        13,
+        77601,
+        1308
+      ]
+    },
+    "test": {
+      "row_ids_sha256": "34f028b1b11f582ca9ee517e077ee0bc8b443333436259241160200d38db144e",
+      "by_class": [
+        6524,
+        1026,
+        422428,
+        210,
+        119708,
+        115846
+      ],
+      "by_scenario": [
+        6524,
+        497,
+        529,
+        413,
+        421398,
+        617,
+        210,
+        71666,
+        47371,
+        193,
+        478,
+        16881,
+        9,
+        97310,
+        1646
+      ]
+    }
+  },
+  "oof_folds": [
+    {
+      "original_fit_by_class": [
+        13918,
+        2187,
+        901179,
+        449,
+        255377,
+        247138
+      ],
+      "fit_after_smote_by_class": [
+        13918,
+        20000,
+        901179,
+        10000,
+        255377,
+        247138
+      ],
+      "original_validation_by_class": [
+        6959,
+        1094,
+        450589,
+        225,
+        127688,
+        123570
+      ]
+    },
+    {
+      "original_fit_by_class": [
+        13918,
+        2187,
+        901179,
+        449,
+        255377,
+        247139
+      ],
+      "fit_after_smote_by_class": [
+        13918,
+        20000,
+        901179,
+        10000,
+        255377,
+        247139
+      ],
+      "original_validation_by_class": [
+        6959,
+        1094,
+        450589,
+        225,
+        127688,
+        123569
+      ]
+    },
+    {
+      "original_fit_by_class": [
+        13918,
+        2188,
+        901178,
+        450,
+        255376,
+        247139
+      ],
+      "fit_after_smote_by_class": [
+        13918,
+        20000,
+        901178,
+        10000,
+        255376,
+        247139
+      ],
+      "original_validation_by_class": [
+        6959,
+        1093,
+        450590,
+        224,
+        127689,
+        123569
+      ]
+    }
+  ],
+  "final_fit_after_smote_by_class": [
+    20877,
+    20000,
+    1351768,
+    10000,
+    383065,
+    370708
+  ],
+  "models": {
+    "Stacking": {
+      "overall": {
+        "n": 665742,
+        "point_correct": 661679,
+        "point_accuracy": 0.9938970351878055,
+        "raw_hits": 633910,
+        "raw_coverage": 0.9521856815402964,
+        "raw_empty_count": 28551,
+        "raw_empty_rate": 0.042885982858224356,
+        "raw_mean_size": 0.9671614529352212,
+        "raw_multiple_rate": 0.007564491950335115,
+        "fallback_count": 28547,
+        "fallback_rate": 0.04287997452466571,
+        "fallback_correct": 28474,
+        "fallback_accuracy": 0.9974428136056328,
+        "final_hits": 662384,
+        "final_coverage": 0.9949560039775168,
+        "final_mean_size": 1.0100414274598868,
+        "final_empty_rate": 6.008333558645842e-06,
+        "macro_f1": 0.7302209828200813,
+        "log_loss": 0.027746787019611543,
+        "brier": 0.008870022471517391,
+        "top_ece": 0.0011552067167116015,
+        "macro_ovr_ece": 0.0018559899265618836
+      },
+      "per_class": [
+        {
+          "name": "Benign",
+          "n": 6524,
+          "point_correct": 5216,
+          "point_accuracy": 0.7995095033721643,
+          "raw_hits": 6168,
+          "raw_coverage": 0.9454322501532803,
+          "raw_empty_count": 3,
+          "raw_empty_rate": 0.0004598405885959534,
+          "raw_mean_size": 1.5692826486817903,
+          "raw_multiple_rate": 0.39607602697731453,
+          "fallback_count": 3,
+          "fallback_rate": 0.0004598405885959534,
+          "fallback_correct": 0,
+          "fallback_accuracy": 0.0,
+          "final_hits": 6168,
+          "final_coverage": 0.9454322501532803,
+          "final_mean_size": 1.5697424892703862,
+          "final_empty_rate": 0.0,
+          "precision": 0.895450643776824,
+          "f1": 0.8447647582800226,
+          "ovr_ece": 0.0016243526861275618,
+          "ovr_brier": 0.0022284636091722443,
+          "positive_mean_probability": 0.7154200673103333
+        },
+        {
+          "name": "DDoS",
+          "n": 1026,
+          "point_correct": 630,
+          "point_accuracy": 0.6140350877192983,
+          "raw_hits": 975,
+          "raw_coverage": 0.9502923976608187,
+          "raw_empty_count": 1,
+          "raw_empty_rate": 0.0009746588693957114,
+          "raw_mean_size": 1.8635477582846003,
+          "raw_multiple_rate": 0.7251461988304093,
+          "fallback_count": 1,
+          "fallback_rate": 0.0009746588693957114,
+          "fallback_correct": 0,
+          "fallback_accuracy": 0.0,
+          "final_hits": 975,
+          "final_coverage": 0.9502923976608187,
+          "final_mean_size": 1.864522417153996,
+          "final_empty_rate": 0.0,
+          "precision": 0.23272995936461027,
+          "f1": 0.337530136619341,
+          "ovr_ece": 0.002915186619466305,
+          "ovr_brier": 0.0020216158490398953,
+          "positive_mean_probability": 0.5320194363594055
+        },
+        {
+          "name": "DoS",
+          "n": 422428,
+          "point_correct": 421007,
+          "point_accuracy": 0.9966361131364398,
+          "raw_hits": 401507,
+          "raw_coverage": 0.9504744003711875,
+          "raw_empty_count": 19542,
+          "raw_empty_rate": 0.04626113799274669,
+          "raw_mean_size": 0.9563475905953204,
+          "raw_multiple_rate": 0.002047686232920166,
+          "fallback_count": 19540,
+          "fallback_rate": 0.046256403458104105,
+          "fallback_correct": 19471,
+          "fallback_accuracy": 0.9964687819856705,
+          "final_hits": 420978,
+          "final_coverage": 0.9965674623841223,
+          "final_mean_size": 1.0026039940534246,
+          "final_empty_rate": 4.73453464258998e-06,
+          "precision": 1.0,
+          "f1": 0.9983152228683894,
+          "ovr_ece": 0.0021225700512391694,
+          "ovr_brier": 0.002096950912513066,
+          "positive_mean_probability": 0.9965949058532715
+        },
+        {
+          "name": "MITM",
+          "n": 210,
+          "point_correct": 162,
+          "point_accuracy": 0.7714285714285715,
+          "raw_hits": 199,
+          "raw_coverage": 0.9476190476190476,
+          "raw_empty_count": 0,
+          "raw_empty_rate": 0.0,
+          "raw_mean_size": 1.8333333333333333,
+          "raw_multiple_rate": 0.6857142857142857,
+          "fallback_count": 0,
+          "fallback_rate": 0.0,
+          "fallback_correct": 0,
+          "fallback_accuracy": null,
+          "final_hits": 199,
+          "final_coverage": 0.9476190476190476,
+          "final_mean_size": 1.8333333333333333,
+          "final_empty_rate": 0.0,
+          "precision": 0.1183345507669832,
+          "f1": 0.2051931602279924,
+          "ovr_ece": 0.0026025280366102055,
+          "ovr_brier": 0.000982789687326541,
+          "positive_mean_probability": 0.6381179094314575
+        },
+        {
+          "name": "MQTT",
+          "n": 119708,
+          "point_correct": 119125,
+          "point_accuracy": 0.9951298158853209,
+          "raw_hits": 113974,
+          "raw_coverage": 0.9521001102683195,
+          "raw_empty_count": 4563,
+          "raw_empty_rate": 0.038117753199452,
+          "raw_mean_size": 0.9661843819961907,
+          "raw_multiple_rate": 0.003876098506365489,
+          "fallback_count": 4561,
+          "fallback_rate": 0.038101045878303874,
+          "fallback_correct": 4561,
+          "fallback_accuracy": 1.0,
+          "final_hits": 118535,
+          "final_coverage": 0.9902011561466234,
+          "final_mean_size": 1.0042854278744946,
+          "final_empty_rate": 1.670732114812711e-05,
+          "precision": 0.9985749612305629,
+          "f1": 0.9968494119320678,
+          "ovr_ece": 0.0013925045327583736,
+          "ovr_brier": 0.0010872185243827848,
+          "positive_mean_probability": 0.9907784461975098
+        },
+        {
+          "name": "Recon",
+          "n": 115846,
+          "point_correct": 115539,
+          "point_accuracy": 0.9973499300795884,
+          "raw_hits": 111087,
+          "raw_coverage": 0.9589196001588316,
+          "raw_empty_count": 4442,
+          "raw_empty_rate": 0.03834400842497799,
+          "raw_mean_size": 0.9641852114013432,
+          "raw_multiple_rate": 0.002028555150803653,
+          "fallback_count": 4442,
+          "fallback_rate": 0.03834400842497799,
+          "fallback_correct": 4442,
+          "fallback_accuracy": 1.0,
+          "final_hits": 115529,
+          "final_coverage": 0.9972636085838096,
+          "final_mean_size": 1.0025292198263211,
+          "final_empty_rate": 0.0,
+          "precision": 1.0,
+          "f1": 0.9986732069926746,
+          "ovr_ece": 0.0004787976331696861,
+          "ovr_brier": 0.0004529838890828583,
+          "positive_mean_probability": 0.9970933198928833
+        }
+      ],
+      "per_scenario": [
+        {
+          "name": "Benign Traffic",
+          "class": "Benign",
+          "n": 6524,
+          "point_correct": 5216,
+          "point_accuracy": 0.7995095033721643,
+          "raw_hits": 6168,
+          "raw_coverage": 0.9454322501532803,
+          "raw_empty_count": 3,
+          "raw_empty_rate": 0.0004598405885959534,
+          "raw_mean_size": 1.5692826486817903,
+          "raw_multiple_rate": 0.39607602697731453,
+          "fallback_count": 3,
+          "fallback_rate": 0.0004598405885959534,
+          "fallback_correct": 0,
+          "fallback_accuracy": 0.0,
+          "final_hits": 6168,
+          "final_coverage": 0.9454322501532803,
+          "final_mean_size": 1.5697424892703862,
+          "final_empty_rate": 0.0
+        },
+        {
+          "name": "DDoS ICMP Flood",
+          "class": "DDoS",
+          "n": 497,
+          "point_correct": 284,
+          "point_accuracy": 0.5714285714285714,
+          "raw_hits": 479,
+          "raw_coverage": 0.9637826961770624,
+          "raw_empty_count": 0,
+          "raw_empty_rate": 0.0,
+          "raw_mean_size": 1.9054325955734406,
+          "raw_multiple_rate": 0.7625754527162978,
+          "fallback_count": 0,
+          "fallback_rate": 0.0,
+          "fallback_correct": 0,
+          "fallback_accuracy": null,
+          "final_hits": 479,
+          "final_coverage": 0.9637826961770624,
+          "final_mean_size": 1.9054325955734406,
+          "final_empty_rate": 0.0
+        },
+        {
+          "name": "DDoS UDP Flood",
+          "class": "DDoS",
+          "n": 529,
+          "point_correct": 346,
+          "point_accuracy": 0.6540642722117203,
+          "raw_hits": 496,
+          "raw_coverage": 0.9376181474480151,
+          "raw_empty_count": 1,
+          "raw_empty_rate": 0.001890359168241966,
+          "raw_mean_size": 1.8241965973534973,
+          "raw_multiple_rate": 0.6899810964083176,
+          "fallback_count": 1,
+          "fallback_rate": 0.001890359168241966,
+          "fallback_correct": 0,
+          "fallback_accuracy": 0.0,
+          "final_hits": 496,
+          "final_coverage": 0.9376181474480151,
+          "final_mean_size": 1.826086956521739,
+          "final_empty_rate": 0.0
+        },
+        {
+          "name": "DoS ICMP Flood",
+          "class": "DoS",
+          "n": 413,
+          "point_correct": 0,
+          "point_accuracy": 0.0,
+          "raw_hits": 0,
+          "raw_coverage": 0.0,
+          "raw_empty_count": 1,
+          "raw_empty_rate": 0.002421307506053269,
+          "raw_mean_size": 1.9806295399515739,
+          "raw_multiple_rate": 0.7651331719128329,
+          "fallback_count": 1,
+          "fallback_rate": 0.002421307506053269,
+          "fallback_correct": 0,
+          "fallback_accuracy": 0.0,
+          "final_hits": 0,
+          "final_coverage": 0.0,
+          "final_mean_size": 1.9830508474576272,
+          "final_empty_rate": 0.0
+        },
+        {
+          "name": "DoS TCP Flood",
+          "class": "DoS",
+          "n": 421398,
+          "point_correct": 421003,
+          "point_accuracy": 0.9990626438663686,
+          "raw_hits": 401507,
+          "raw_coverage": 0.9527975927745267,
+          "raw_empty_count": 19533,
+          "raw_empty_rate": 0.046352854071447895,
+          "raw_mean_size": 0.9540648033450562,
+          "raw_multiple_rate": 0.000370196346446827,
+          "fallback_count": 19531,
+          "fallback_rate": 0.046348107964442165,
+          "fallback_correct": 19471,
+          "fallback_accuracy": 0.9969279606778967,
+          "final_hits": 420978,
+          "final_coverage": 0.999003317528797,
+          "final_mean_size": 1.0004129113094984,
+          "final_empty_rate": 4.746107005728551e-06
+        },
+        {
+          "name": "DoS UDP Flood",
+          "class": "DoS",
+          "n": 617,
+          "point_correct": 4,
+          "point_accuracy": 0.006482982171799027,
+          "raw_hits": 0,
+          "raw_coverage": 0.0,
+          "raw_empty_count": 8,
+          "raw_empty_rate": 0.012965964343598054,
+          "raw_mean_size": 1.8298217179902756,
+          "raw_multiple_rate": 0.6369529983792545,
+          "fallback_count": 8,
+          "fallback_rate": 0.012965964343598054,
+          "fallback_correct": 0,
+          "fallback_accuracy": 0.0,
+          "final_hits": 0,
+          "final_coverage": 0.0,
+          "final_mean_size": 1.8427876823338736,
+          "final_empty_rate": 0.0
+        },
+        {
+          "name": "MITM ARP Spoofing",
+          "class": "MITM",
+          "n": 210,
+          "point_correct": 162,
+          "point_accuracy": 0.7714285714285715,
+          "raw_hits": 199,
+          "raw_coverage": 0.9476190476190476,
+          "raw_empty_count": 0,
+          "raw_empty_rate": 0.0,
+          "raw_mean_size": 1.8333333333333333,
+          "raw_multiple_rate": 0.6857142857142857,
+          "fallback_count": 0,
+          "fallback_rate": 0.0,
+          "fallback_correct": 0,
+          "fallback_accuracy": null,
+          "final_hits": 199,
+          "final_coverage": 0.9476190476190476,
+          "final_mean_size": 1.8333333333333333,
+          "final_empty_rate": 0.0
+        },
+        {
+          "name": "MQTT DDoS Publish Flood",
+          "class": "MQTT",
+          "n": 71666,
+          "point_correct": 71302,
+          "point_accuracy": 0.994920882984958,
+          "raw_hits": 70133,
+          "raw_coverage": 0.9786091033404962,
+          "raw_empty_count": 1032,
+          "raw_empty_rate": 0.014400133954734462,
+          "raw_mean_size": 0.9890743169703904,
+          "raw_multiple_rate": 0.0030977032344486925,
+          "fallback_count": 1031,
+          "fallback_rate": 0.01438618033656127,
+          "fallback_correct": 1031,
+          "fallback_accuracy": 1.0,
+          "final_hits": 71164,
+          "final_coverage": 0.9929952836770575,
+          "final_mean_size": 1.0034604973069516,
+          "final_empty_rate": 1.3953618173192309e-05
+        },
+        {
+          "name": "MQTT DoS Connect Flood",
+          "class": "MQTT",
+          "n": 47371,
+          "point_correct": 47241,
+          "point_accuracy": 0.997255704967174,
+          "raw_hits": 43408,
+          "raw_coverage": 0.9163412214223893,
+          "raw_empty_count": 3415,
+          "raw_empty_rate": 0.07209051951615968,
+          "raw_mean_size": 0.9321525828038252,
+          "raw_multiple_rate": 0.003863123007747356,
+          "fallback_count": 3415,
+          "fallback_rate": 0.07209051951615968,
+          "fallback_correct": 3415,
+          "fallback_accuracy": 1.0,
+          "final_hits": 46823,
+          "final_coverage": 0.9884317409385489,
+          "final_mean_size": 1.0042431023199847,
+          "final_empty_rate": 0.0
+        },
+        {
+          "name": "MQTT DoS Publish Flood",
+          "class": "MQTT",
+          "n": 193,
+          "point_correct": 150,
+          "point_accuracy": 0.7772020725388601,
+          "raw_hits": 121,
+          "raw_coverage": 0.6269430051813472,
+          "raw_empty_count": 14,
+          "raw_empty_rate": 0.07253886010362694,
+          "raw_mean_size": 1.0829015544041452,
+          "raw_multiple_rate": 0.14507772020725387,
+          "fallback_count": 14,
+          "fallback_rate": 0.07253886010362694,
+          "fallback_correct": 14,
+          "fallback_accuracy": 1.0,
+          "final_hits": 135,
+          "final_coverage": 0.6994818652849741,
+          "final_mean_size": 1.1554404145077721,
+          "final_empty_rate": 0.0
+        },
+        {
+          "name": "MQTT Malformed",
+          "class": "MQTT",
+          "n": 478,
+          "point_correct": 432,
+          "point_accuracy": 0.9037656903765691,
+          "raw_hits": 312,
+          "raw_coverage": 0.6527196652719666,
+          "raw_empty_count": 102,
+          "raw_empty_rate": 0.21338912133891214,
+          "raw_mean_size": 0.8598326359832636,
+          "raw_multiple_rate": 0.06485355648535565,
+          "fallback_count": 101,
+          "fallback_rate": 0.2112970711297071,
+          "fallback_correct": 101,
+          "fallback_accuracy": 1.0,
+          "final_hits": 413,
+          "final_coverage": 0.8640167364016736,
+          "final_mean_size": 1.0711297071129706,
+          "final_empty_rate": 0.0020920502092050207
+        },
+        {
+          "name": "Recon OS Scan",
+          "class": "Recon",
+          "n": 16881,
+          "point_correct": 16752,
+          "point_accuracy": 0.9923582726141816,
+          "raw_hits": 15534,
+          "raw_coverage": 0.9202061489248268,
+          "raw_empty_count": 1210,
+          "raw_empty_rate": 0.07167821811504058,
+          "raw_mean_size": 0.9348379835317813,
+          "raw_multiple_rate": 0.005212961317457496,
+          "fallback_count": 1210,
+          "fallback_rate": 0.07167821811504058,
+          "fallback_correct": 1210,
+          "fallback_accuracy": 1.0,
+          "final_hits": 16744,
+          "final_coverage": 0.9918843670398673,
+          "final_mean_size": 1.0065162016468219,
+          "final_empty_rate": 0.0
+        },
+        {
+          "name": "Recon Ping Sweep",
+          "class": "Recon",
+          "n": 9,
+          "point_correct": 0,
+          "point_accuracy": 0.0,
+          "raw_hits": 0,
+          "raw_coverage": 0.0,
+          "raw_empty_count": 0,
+          "raw_empty_rate": 0.0,
+          "raw_mean_size": 2.0,
+          "raw_multiple_rate": 0.8888888888888888,
+          "fallback_count": 0,
+          "fallback_rate": 0.0,
+          "fallback_correct": 0,
+          "fallback_accuracy": null,
+          "final_hits": 0,
+          "final_coverage": 0.0,
+          "final_mean_size": 2.0,
+          "final_empty_rate": 0.0
+        },
+        {
+          "name": "Recon Port Scan",
+          "class": "Recon",
+          "n": 97310,
+          "point_correct": 97202,
+          "point_accuracy": 0.9988901448977494,
+          "raw_hits": 94794,
+          "raw_coverage": 0.9741444866920153,
+          "raw_empty_count": 2406,
+          "raw_empty_rate": 0.024725105333470353,
+          "raw_mean_size": 0.9763950262049121,
+          "raw_multiple_rate": 0.0009043263796115507,
+          "fallback_count": 2406,
+          "fallback_rate": 0.024725105333470353,
+          "fallback_correct": 2406,
+          "fallback_accuracy": 1.0,
+          "final_hits": 97200,
+          "final_coverage": 0.9988695920254855,
+          "final_mean_size": 1.0011201315383824,
+          "final_empty_rate": 0.0
+        },
+        {
+          "name": "Recon Vulnerability Scan",
+          "class": "Recon",
+          "n": 1646,
+          "point_correct": 1585,
+          "point_accuracy": 0.9629404617253949,
+          "raw_hits": 759,
+          "raw_coverage": 0.46111786148238154,
+          "raw_empty_count": 826,
+          "raw_empty_rate": 0.5018226002430134,
+          "raw_mean_size": 0.5376670716889429,
+          "raw_multiple_rate": 0.030984204131227218,
+          "fallback_count": 826,
+          "fallback_rate": 0.5018226002430134,
+          "fallback_correct": 826,
+          "fallback_accuracy": 1.0,
+          "final_hits": 1585,
+          "final_coverage": 0.9629404617253949,
+          "final_mean_size": 1.0394896719319562,
+          "final_empty_rate": 0.0
+        }
+      ],
+      "reliability": {
+        "Top label": [
+          {
+            "bin": 3,
+            "n": 1,
+            "mean_probability": 0.2651956081390381,
+            "event_rate": 1.0
+          },
+          {
+            "bin": 4,
+            "n": 16,
+            "mean_probability": 0.311577495187521,
+            "event_rate": 0.0625
+          },
+          {
+            "bin": 5,
+            "n": 527,
+            "mean_probability": 0.37211901130441016,
+            "event_rate": 0.3055028462998102
+          },
+          {
+            "bin": 6,
+            "n": 1010,
+            "mean_probability": 0.4349932040908549,
+            "event_rate": 0.25346534653465347
+          },
+          {
+            "bin": 7,
+            "n": 1326,
+            "mean_probability": 0.5002166242036704,
+            "event_rate": 0.3521870286576169
+          },
+          {
+            "bin": 8,
+            "n": 946,
+            "mean_probability": 0.5662895974724792,
+            "event_rate": 0.44608879492600423
+          },
+          {
+            "bin": 9,
+            "n": 900,
+            "mean_probability": 0.6337920806143019,
+            "event_rate": 0.5711111111111111
+          },
+          {
+            "bin": 10,
+            "n": 871,
+            "mean_probability": 0.6975787578302465,
+            "event_rate": 0.6544202066590127
+          },
+          {
+            "bin": 11,
+            "n": 1023,
+            "mean_probability": 0.767574712677785,
+            "event_rate": 0.7419354838709677
+          },
+          {
+            "bin": 12,
+            "n": 1440,
+            "mean_probability": 0.8335046973493364,
+            "event_rate": 0.8145833333333333
+          },
+          {
+            "bin": 13,
+            "n": 1308,
+            "mean_probability": 0.9020626039588853,
+            "event_rate": 0.8753822629969419
+          },
+          {
+            "bin": 14,
+            "n": 656374,
+            "mean_probability": 0.999668595989731,
+            "event_rate": 0.9997501424492743
+          }
+        ],
+        "Benign": [
+          {
+            "bin": 0,
+            "n": 656799,
+            "mean_probability": 0.0001799240939498388,
+            "event_rate": 0.00014464090231562472
+          },
+          {
+            "bin": 1,
+            "n": 1077,
+            "mean_probability": 0.09849891214594314,
+            "event_rate": 0.23769730733519034
+          },
+          {
+            "bin": 2,
+            "n": 768,
+            "mean_probability": 0.1627522966785667,
+            "event_rate": 0.42578125
+          },
+          {
+            "bin": 3,
+            "n": 528,
+            "mean_probability": 0.22991386451052898,
+            "event_rate": 0.45454545454545453
+          },
+          {
+            "bin": 4,
+            "n": 467,
+            "mean_probability": 0.3013685781516661,
+            "event_rate": 0.5417558886509636
+          },
+          {
+            "bin": 5,
+            "n": 372,
+            "mean_probability": 0.3646706634311266,
+            "event_rate": 0.5672043010752689
+          },
+          {
+            "bin": 6,
+            "n": 310,
+            "mean_probability": 0.43167194310695894,
+            "event_rate": 0.6290322580645161
+          },
+          {
+            "bin": 7,
+            "n": 269,
+            "mean_probability": 0.5008075846615334,
+            "event_rate": 0.6394052044609665
+          },
+          {
+            "bin": 8,
+            "n": 287,
+            "mean_probability": 0.5682584277844179,
+            "event_rate": 0.7700348432055749
+          },
+          {
+            "bin": 9,
+            "n": 334,
+            "mean_probability": 0.6356224062556992,
+            "event_rate": 0.8353293413173652
+          },
+          {
+            "bin": 10,
+            "n": 388,
+            "mean_probability": 0.6991510027155434,
+            "event_rate": 0.8737113402061856
+          },
+          {
+            "bin": 11,
+            "n": 419,
+            "mean_probability": 0.76653408236037,
+            "event_rate": 0.8854415274463007
+          },
+          {
+            "bin": 12,
+            "n": 461,
+            "mean_probability": 0.8332863771993012,
+            "event_rate": 0.9088937093275488
+          },
+          {
+            "bin": 13,
+            "n": 683,
+            "mean_probability": 0.902887686977973,
+            "event_rate": 0.9238653001464129
+          },
+          {
+            "bin": 14,
+            "n": 2580,
+            "mean_probability": 0.9787919927244039,
+            "event_rate": 0.9748062015503876
+          }
+        ],
+        "DDoS": [
+          {
+            "bin": 0,
+            "n": 657525,
+            "mean_probability": 0.0002124970366060359,
+            "event_rate": 2.737538496635109e-05
+          },
+          {
+            "bin": 1,
+            "n": 1909,
+            "mean_probability": 0.09528981000106955,
+            "event_rate": 0.013095861707700367
+          },
+          {
+            "bin": 2,
+            "n": 919,
+            "mean_probability": 0.1650012680152036,
+            "event_rate": 0.035908596300326445
+          },
+          {
+            "bin": 3,
+            "n": 813,
+            "mean_probability": 0.23329812383593082,
+            "event_rate": 0.04797047970479705
+          },
+          {
+            "bin": 4,
+            "n": 831,
+            "mean_probability": 0.3017785161841217,
+            "event_rate": 0.10709987966305656
+          },
+          {
+            "bin": 5,
+            "n": 881,
+            "mean_probability": 0.36410833348886923,
+            "event_rate": 0.12939841089670828
+          },
+          {
+            "bin": 6,
+            "n": 783,
+            "mean_probability": 0.4290144937933633,
+            "event_rate": 0.16219667943805874
+          },
+          {
+            "bin": 7,
+            "n": 517,
+            "mean_probability": 0.49720550234820443,
+            "event_rate": 0.26692456479690524
+          },
+          {
+            "bin": 8,
+            "n": 323,
+            "mean_probability": 0.5692523291605545,
+            "event_rate": 0.23839009287925697
+          },
+          {
+            "bin": 9,
+            "n": 281,
+            "mean_probability": 0.6330115311510622,
+            "event_rate": 0.2313167259786477
+          },
+          {
+            "bin": 10,
+            "n": 215,
+            "mean_probability": 0.6994777546372525,
+            "event_rate": 0.19534883720930232
+          },
+          {
+            "bin": 11,
+            "n": 231,
+            "mean_probability": 0.7675451631153817,
+            "event_rate": 0.2857142857142857
+          },
+          {
+            "bin": 12,
+            "n": 257,
+            "mean_probability": 0.8293823530237963,
+            "event_rate": 0.2918287937743191
+          },
+          {
+            "bin": 13,
+            "n": 160,
+            "mean_probability": 0.9000474445521831,
+            "event_rate": 0.49375
+          },
+          {
+            "bin": 14,
+            "n": 97,
+            "mean_probability": 0.9556601926223519,
+            "event_rate": 0.4020618556701031
+          }
+        ],
+        "DoS": [
+          {
+            "bin": 0,
+            "n": 244621,
+            "mean_probability": 9.951948495886919e-05,
+            "event_rate": 0.005486037584671798
+          },
+          {
+            "bin": 1,
+            "n": 54,
+            "mean_probability": 0.10518062542434092,
+            "event_rate": 0.7037037037037037
+          },
+          {
+            "bin": 2,
+            "n": 32,
+            "mean_probability": 0.1604560101404786,
+            "event_rate": 0.75
+          },
+          {
+            "bin": 3,
+            "n": 19,
+            "mean_probability": 0.22556476138140025,
+            "event_rate": 0.5789473684210527
+          },
+          {
+            "bin": 4,
+            "n": 3,
+            "mean_probability": 0.30037158727645874,
+            "event_rate": 0.6666666666666666
+          },
+          {
+            "bin": 5,
+            "n": 7,
+            "mean_probability": 0.3730232034410749,
+            "event_rate": 0.7142857142857143
+          },
+          {
+            "bin": 7,
+            "n": 6,
+            "mean_probability": 0.5007786005735397,
+            "event_rate": 1.0
+          },
+          {
+            "bin": 8,
+            "n": 5,
+            "mean_probability": 0.5669564366340637,
+            "event_rate": 1.0
+          },
+          {
+            "bin": 9,
+            "n": 8,
+            "mean_probability": 0.6282195597887039,
+            "event_rate": 1.0
+          },
+          {
+            "bin": 10,
+            "n": 13,
+            "mean_probability": 0.7022179365158081,
+            "event_rate": 1.0
+          },
+          {
+            "bin": 11,
+            "n": 9,
+            "mean_probability": 0.7728431224822998,
+            "event_rate": 1.0
+          },
+          {
+            "bin": 12,
+            "n": 6,
+            "mean_probability": 0.8230136235555013,
+            "event_rate": 1.0
+          },
+          {
+            "bin": 13,
+            "n": 5,
+            "mean_probability": 0.8958953380584717,
+            "event_rate": 1.0
+          },
+          {
+            "bin": 14,
+            "n": 420954,
+            "mean_probability": 0.9999562704459267,
+            "event_rate": 1.0
+          }
+        ],
+        "MITM": [
+          {
+            "bin": 0,
+            "n": 659158,
+            "mean_probability": 0.00023622383591112524,
+            "event_rate": 3.0341739006429415e-06
+          },
+          {
+            "bin": 1,
+            "n": 1802,
+            "mean_probability": 0.09597866949971587,
+            "event_rate": 0.0022197558268590455
+          },
+          {
+            "bin": 2,
+            "n": 1301,
+            "mean_probability": 0.16345953839407987,
+            "event_rate": 0.003843197540353574
+          },
+          {
+            "bin": 3,
+            "n": 784,
+            "mean_probability": 0.22985771478971048,
+            "event_rate": 0.008928571428571428
+          },
+          {
+            "bin": 4,
+            "n": 600,
+            "mean_probability": 0.30156716361641883,
+            "event_rate": 0.008333333333333333
+          },
+          {
+            "bin": 5,
+            "n": 590,
+            "mean_probability": 0.3661885193849014,
+            "event_rate": 0.020338983050847456
+          },
+          {
+            "bin": 6,
+            "n": 486,
+            "mean_probability": 0.43281548461060465,
+            "event_rate": 0.047325102880658436
+          },
+          {
+            "bin": 7,
+            "n": 436,
+            "mean_probability": 0.4976864914418361,
+            "event_rate": 0.0389908256880734
+          },
+          {
+            "bin": 8,
+            "n": 217,
+            "mean_probability": 0.5609993173779431,
+            "event_rate": 0.08755760368663594
+          },
+          {
+            "bin": 9,
+            "n": 120,
+            "mean_probability": 0.6293541500965755,
+            "event_rate": 0.15833333333333333
+          },
+          {
+            "bin": 10,
+            "n": 78,
+            "mean_probability": 0.693480589450934,
+            "event_rate": 0.21794871794871795
+          },
+          {
+            "bin": 11,
+            "n": 57,
+            "mean_probability": 0.767598549524943,
+            "event_rate": 0.2631578947368421
+          },
+          {
+            "bin": 12,
+            "n": 39,
+            "mean_probability": 0.825835862220862,
+            "event_rate": 0.28205128205128205
+          },
+          {
+            "bin": 13,
+            "n": 30,
+            "mean_probability": 0.8959402124087016,
+            "event_rate": 0.43333333333333335
+          },
+          {
+            "bin": 14,
+            "n": 44,
+            "mean_probability": 0.967263637618585,
+            "event_rate": 0.9318181818181818
+          }
+        ],
+        "MQTT": [
+          {
+            "bin": 0,
+            "n": 546130,
+            "mean_probability": 8.174942768814531e-05,
+            "event_rate": 0.0006518594473843224
+          },
+          {
+            "bin": 1,
+            "n": 60,
+            "mean_probability": 0.09655555958549182,
+            "event_rate": 0.4666666666666667
+          },
+          {
+            "bin": 2,
+            "n": 63,
+            "mean_probability": 0.1670177053837549,
+            "event_rate": 0.6190476190476191
+          },
+          {
+            "bin": 3,
+            "n": 59,
+            "mean_probability": 0.23336700488955286,
+            "event_rate": 0.6440677966101694
+          },
+          {
+            "bin": 4,
+            "n": 82,
+            "mean_probability": 0.3120017015352482,
+            "event_rate": 0.8658536585365854
+          },
+          {
+            "bin": 5,
+            "n": 72,
+            "mean_probability": 0.3661916111078527,
+            "event_rate": 0.8055555555555556
+          },
+          {
+            "bin": 6,
+            "n": 95,
+            "mean_probability": 0.432268646516298,
+            "event_rate": 0.7368421052631579
+          },
+          {
+            "bin": 7,
+            "n": 155,
+            "mean_probability": 0.5067755078115771,
+            "event_rate": 0.9225806451612903
+          },
+          {
+            "bin": 8,
+            "n": 114,
+            "mean_probability": 0.5629794215946867,
+            "event_rate": 0.8771929824561403
+          },
+          {
+            "bin": 9,
+            "n": 149,
+            "mean_probability": 0.6359708633198834,
+            "event_rate": 0.9060402684563759
+          },
+          {
+            "bin": 10,
+            "n": 176,
+            "mean_probability": 0.6933614059605382,
+            "event_rate": 0.8977272727272727
+          },
+          {
+            "bin": 11,
+            "n": 300,
+            "mean_probability": 0.7688349763552348,
+            "event_rate": 0.97
+          },
+          {
+            "bin": 12,
+            "n": 670,
+            "mean_probability": 0.8356541272419602,
+            "event_rate": 0.9776119402985075
+          },
+          {
+            "bin": 13,
+            "n": 415,
+            "mean_probability": 0.9024576109575938,
+            "event_rate": 0.9686746987951808
+          },
+          {
+            "bin": 14,
+            "n": 117202,
+            "mean_probability": 0.9990326622634355,
+            "event_rate": 0.999675773450965
+          }
+        ],
+        "Recon": [
+          {
+            "bin": 0,
+            "n": 550170,
+            "mean_probability": 3.295015913820002e-05,
+            "event_rate": 0.0005107512223494556
+          },
+          {
+            "bin": 1,
+            "n": 17,
+            "mean_probability": 0.0847237741245943,
+            "event_rate": 0.5882352941176471
+          },
+          {
+            "bin": 2,
+            "n": 7,
+            "mean_probability": 0.17142062102045333,
+            "event_rate": 1.0
+          },
+          {
+            "bin": 3,
+            "n": 3,
+            "mean_probability": 0.23682924608389536,
+            "event_rate": 1.0
+          },
+          {
+            "bin": 4,
+            "n": 3,
+            "mean_probability": 0.2719573775927226,
+            "event_rate": 1.0
+          },
+          {
+            "bin": 5,
+            "n": 4,
+            "mean_probability": 0.3652745336294174,
+            "event_rate": 1.0
+          },
+          {
+            "bin": 7,
+            "n": 3,
+            "mean_probability": 0.5052170157432556,
+            "event_rate": 1.0
+          },
+          {
+            "bin": 9,
+            "n": 8,
+            "mean_probability": 0.6163544356822968,
+            "event_rate": 1.0
+          },
+          {
+            "bin": 10,
+            "n": 1,
+            "mean_probability": 0.6808651685714722,
+            "event_rate": 1.0
+          },
+          {
+            "bin": 11,
+            "n": 7,
+            "mean_probability": 0.7698599355561393,
+            "event_rate": 1.0
+          },
+          {
+            "bin": 12,
+            "n": 7,
+            "mean_probability": 0.8452191352844238,
+            "event_rate": 1.0
+          },
+          {
+            "bin": 13,
+            "n": 15,
+            "mean_probability": 0.8893608689308167,
+            "event_rate": 1.0
+          },
+          {
+            "bin": 14,
+            "n": 115497,
+            "mean_probability": 0.9997810773639261,
+            "event_rate": 1.0
+          }
+        ]
+      },
+      "confusion": [
+        [
+          5216,
+          766,
+          0,
+          529,
+          13,
+          0
+        ],
+        [
+          99,
+          630,
+          0,
+          293,
+          4,
+          0
+        ],
+        [
+          298,
+          724,
+          421007,
+          246,
+          153,
+          0
+        ],
+        [
+          12,
+          36,
+          0,
+          162,
+          0,
+          0
+        ],
+        [
+          126,
+          414,
+          0,
+          43,
+          119125,
+          0
+        ],
+        [
+          74,
+          137,
+          0,
+          96,
+          0,
+          115539
+        ]
+      ],
+      "conformal": {
+        "thresholds": [
+          0.8648792803287506,
+          0.8455623835325241,
+          0.00022488832473754883,
+          0.7985222190618515,
+          0.005654811859130859,
+          4.1961669921875e-05
+        ],
+        "reference_sizes": [
+          5219,
+          821,
+          337942,
+          169,
+          95766,
+          92677
+        ]
+      }
+    },
+    "XGBoost": {
+      "overall": {
+        "n": 665742,
+        "point_correct": 662620,
+        "point_accuracy": 0.9953104956574769,
+        "raw_hits": 644141,
+        "raw_coverage": 0.9675534966999227,
+        "raw_empty_count": 19115,
+        "raw_empty_rate": 0.028712323993378818,
+        "raw_mean_size": 0.9788957283752565,
+        "raw_multiple_rate": 0.005982798141021597,
+        "fallback_count": 18977,
+        "fallback_rate": 0.028505036485605536,
+        "fallback_correct": 18885,
+        "fallback_accuracy": 0.9951520261369026,
+        "final_hits": 663026,
+        "final_coverage": 0.9959203415136795,
+        "final_mean_size": 1.007400764860862,
+        "final_empty_rate": 0.00020728750777328155,
+        "macro_f1": 0.7561320490471021,
+        "log_loss": 0.0306110830503737,
+        "brier": 0.007428239091775282,
+        "top_ece": 0.013769475892126402,
+        "macro_ovr_ece": 0.005344528091616933
+      },
+      "per_class": [
+        {
+          "name": "Benign",
+          "n": 6524,
+          "point_correct": 5829,
+          "point_accuracy": 0.8934702636419375,
+          "raw_hits": 6144,
+          "raw_coverage": 0.9417535254445125,
+          "raw_empty_count": 1,
+          "raw_empty_rate": 0.00015328019619865113,
+          "raw_mean_size": 1.4515634580012262,
+          "raw_multiple_rate": 0.3237277743715512,
+          "fallback_count": 1,
+          "fallback_rate": 0.00015328019619865113,
+          "fallback_correct": 0,
+          "fallback_accuracy": 0.0,
+          "final_hits": 6144,
+          "final_coverage": 0.9417535254445125,
+          "final_mean_size": 1.451716738197425,
+          "final_empty_rate": 0.0,
+          "precision": 0.8749624737316122,
+          "f1": 0.8841195207037768,
+          "ovr_ece": 0.004221553618015909,
+          "ovr_brier": 0.001940033480508652,
+          "positive_mean_probability": 0.7199205756187439
+        },
+        {
+          "name": "DDoS",
+          "n": 1026,
+          "point_correct": 580,
+          "point_accuracy": 0.5653021442495126,
+          "raw_hits": 978,
+          "raw_coverage": 0.9532163742690059,
+          "raw_empty_count": 2,
+          "raw_empty_rate": 0.001949317738791423,
+          "raw_mean_size": 1.7748538011695907,
+          "raw_multiple_rate": 0.6890838206627681,
+          "fallback_count": 2,
+          "fallback_rate": 0.001949317738791423,
+          "fallback_correct": 0,
+          "fallback_accuracy": 0.0,
+          "final_hits": 978,
+          "final_coverage": 0.9532163742690059,
+          "final_mean_size": 1.7768031189083822,
+          "final_empty_rate": 0.0,
+          "precision": 0.3625,
+          "f1": 0.44173648134044174,
+          "ovr_ece": 0.00568519184757561,
+          "ovr_brier": 0.0014953990459540178,
+          "positive_mean_probability": 0.5012388825416565
+        },
+        {
+          "name": "DoS",
+          "n": 422428,
+          "point_correct": 421006,
+          "point_accuracy": 0.9966337458691186,
+          "raw_hits": 412689,
+          "raw_coverage": 0.976945183557908,
+          "raw_empty_count": 8431,
+          "raw_empty_rate": 0.01995843078583806,
+          "raw_mean_size": 0.9821058263183312,
+          "raw_multiple_rate": 0.0017754504909712424,
+          "fallback_count": 8364,
+          "fallback_rate": 0.019799823875311297,
+          "fallback_correct": 8279,
+          "fallback_accuracy": 0.9898373983739838,
+          "final_hits": 420968,
+          "final_coverage": 0.9965437897109093,
+          "final_mean_size": 1.0019056501936425,
+          "final_empty_rate": 0.00015860691052676433,
+          "precision": 0.9999904990380276,
+          "f1": 0.9983093007429118,
+          "ovr_ece": 0.007828556364438277,
+          "ovr_brier": 0.0021180827419782482,
+          "positive_mean_probability": 0.986231803894043
+        },
+        {
+          "name": "MITM",
+          "n": 210,
+          "point_correct": 155,
+          "point_accuracy": 0.7380952380952381,
+          "raw_hits": 200,
+          "raw_coverage": 0.9523809523809523,
+          "raw_empty_count": 0,
+          "raw_empty_rate": 0.0,
+          "raw_mean_size": 1.7666666666666666,
+          "raw_multiple_rate": 0.6904761904761905,
+          "fallback_count": 0,
+          "fallback_rate": 0.0,
+          "fallback_correct": 0,
+          "fallback_accuracy": null,
+          "final_hits": 200,
+          "final_coverage": 0.9523809523809523,
+          "final_mean_size": 1.7666666666666666,
+          "final_empty_rate": 0.0,
+          "precision": 0.1262214983713355,
+          "f1": 0.21557719054242003,
+          "ovr_ece": 0.004757756997729451,
+          "ovr_brier": 0.0007386540243187123,
+          "positive_mean_probability": 0.5546587109565735
+        },
+        {
+          "name": "MQTT",
+          "n": 119708,
+          "point_correct": 119494,
+          "point_accuracy": 0.9982123166371504,
+          "raw_hits": 113903,
+          "raw_coverage": 0.9515070003675611,
+          "raw_empty_count": 5339,
+          "raw_empty_rate": 0.04460019380492532,
+          "raw_mean_size": 0.9561599893073145,
+          "raw_multiple_rate": 0.0007518294516657199,
+          "fallback_count": 5289,
+          "fallback_rate": 0.04418251077622214,
+          "fallback_correct": 5289,
+          "fallback_accuracy": 1.0,
+          "final_hits": 119192,
+          "final_coverage": 0.9956895111437832,
+          "final_mean_size": 1.0003425000835366,
+          "final_empty_rate": 0.0004176830287031777,
+          "precision": 0.9984541983138228,
+          "f1": 0.9983332428243806,
+          "ovr_ece": 0.006365088197705139,
+          "ovr_brier": 0.0006820530595617451,
+          "positive_mean_probability": 0.9708438515663147
+        },
+        {
+          "name": "Recon",
+          "n": 115846,
+          "point_correct": 115556,
+          "point_accuracy": 0.9974966766224125,
+          "raw_hits": 110227,
+          "raw_coverage": 0.951495951521848,
+          "raw_empty_count": 5342,
+          "raw_empty_rate": 0.046112943045077084,
+          "raw_mean_size": 0.9555875904217668,
+          "raw_multiple_rate": 0.0015451547744419316,
+          "fallback_count": 5321,
+          "fallback_rate": 0.04593166790394144,
+          "fallback_correct": 5317,
+          "fallback_accuracy": 0.9992482616049615,
+          "final_hits": 115544,
+          "final_coverage": 0.9973930908274778,
+          "final_mean_size": 1.0015192583257082,
+          "final_empty_rate": 0.0001812751411356456,
+          "precision": 0.9999394269792234,
+          "f1": 0.9987165581286812,
+          "ovr_ece": 0.0032090215242372134,
+          "ovr_brier": 0.0004540167394539024,
+          "positive_mean_probability": 0.9872211217880249
+        }
+      ],
+      "per_scenario": [
+        {
+          "name": "Benign Traffic",
+          "class": "Benign",
+          "n": 6524,
+          "point_correct": 5829,
+          "point_accuracy": 0.8934702636419375,
+          "raw_hits": 6144,
+          "raw_coverage": 0.9417535254445125,
+          "raw_empty_count": 1,
+          "raw_empty_rate": 0.00015328019619865113,
+          "raw_mean_size": 1.4515634580012262,
+          "raw_multiple_rate": 0.3237277743715512,
+          "fallback_count": 1,
+          "fallback_rate": 0.00015328019619865113,
+          "fallback_correct": 0,
+          "fallback_accuracy": 0.0,
+          "final_hits": 6144,
+          "final_coverage": 0.9417535254445125,
+          "final_mean_size": 1.451716738197425,
+          "final_empty_rate": 0.0
+        },
+        {
+          "name": "DDoS ICMP Flood",
+          "class": "DDoS",
+          "n": 497,
+          "point_correct": 269,
+          "point_accuracy": 0.5412474849094567,
+          "raw_hits": 478,
+          "raw_coverage": 0.9617706237424547,
+          "raw_empty_count": 2,
+          "raw_empty_rate": 0.004024144869215292,
+          "raw_mean_size": 1.812877263581489,
+          "raw_multiple_rate": 0.710261569416499,
+          "fallback_count": 2,
+          "fallback_rate": 0.004024144869215292,
+          "fallback_correct": 0,
+          "fallback_accuracy": 0.0,
+          "final_hits": 478,
+          "final_coverage": 0.9617706237424547,
+          "final_mean_size": 1.8169014084507042,
+          "final_empty_rate": 0.0
+        },
+        {
+          "name": "DDoS UDP Flood",
+          "class": "DDoS",
+          "n": 529,
+          "point_correct": 311,
+          "point_accuracy": 0.5879017013232514,
+          "raw_hits": 500,
+          "raw_coverage": 0.945179584120983,
+          "raw_empty_count": 0,
+          "raw_empty_rate": 0.0,
+          "raw_mean_size": 1.7391304347826086,
+          "raw_multiple_rate": 0.6691871455576559,
+          "fallback_count": 0,
+          "fallback_rate": 0.0,
+          "fallback_correct": 0,
+          "fallback_accuracy": null,
+          "final_hits": 500,
+          "final_coverage": 0.945179584120983,
+          "final_mean_size": 1.7391304347826086,
+          "final_empty_rate": 0.0
+        },
+        {
+          "name": "DoS ICMP Flood",
+          "class": "DoS",
+          "n": 413,
+          "point_correct": 3,
+          "point_accuracy": 0.007263922518159807,
+          "raw_hits": 0,
+          "raw_coverage": 0.0,
+          "raw_empty_count": 1,
+          "raw_empty_rate": 0.002421307506053269,
+          "raw_mean_size": 1.8644067796610169,
+          "raw_multiple_rate": 0.7506053268765133,
+          "fallback_count": 0,
+          "fallback_rate": 0.0,
+          "fallback_correct": 0,
+          "fallback_accuracy": null,
+          "final_hits": 0,
+          "final_coverage": 0.0,
+          "final_mean_size": 1.8644067796610169,
+          "final_empty_rate": 0.002421307506053269
+        },
+        {
+          "name": "DoS TCP Flood",
+          "class": "DoS",
+          "n": 421398,
+          "point_correct": 420991,
+          "point_accuracy": 0.9990341672243342,
+          "raw_hits": 412689,
+          "raw_coverage": 0.979333077043555,
+          "raw_empty_count": 8404,
+          "raw_empty_rate": 0.01994314163807137,
+          "raw_mean_size": 0.9802799253911979,
+          "raw_multiple_rate": 0.0002135748152577848,
+          "fallback_count": 8343,
+          "fallback_rate": 0.01979838537439665,
+          "fallback_correct": 8269,
+          "fallback_accuracy": 0.9911302888649167,
+          "final_hits": 420958,
+          "final_coverage": 0.9989558564587397,
+          "final_mean_size": 1.0000783107655946,
+          "final_empty_rate": 0.00014475626367472082
+        },
+        {
+          "name": "DoS UDP Flood",
+          "class": "DoS",
+          "n": 617,
+          "point_correct": 12,
+          "point_accuracy": 0.019448946515397084,
+          "raw_hits": 0,
+          "raw_coverage": 0.0,
+          "raw_empty_count": 26,
+          "raw_empty_rate": 0.04213938411669368,
+          "raw_mean_size": 1.6385737439222041,
+          "raw_multiple_rate": 0.5672609400324149,
+          "fallback_count": 21,
+          "fallback_rate": 0.03403565640194489,
+          "fallback_correct": 10,
+          "fallback_accuracy": 0.47619047619047616,
+          "final_hits": 10,
+          "final_coverage": 0.01620745542949757,
+          "final_mean_size": 1.6726094003241492,
+          "final_empty_rate": 0.008103727714748784
+        },
+        {
+          "name": "MITM ARP Spoofing",
+          "class": "MITM",
+          "n": 210,
+          "point_correct": 155,
+          "point_accuracy": 0.7380952380952381,
+          "raw_hits": 200,
+          "raw_coverage": 0.9523809523809523,
+          "raw_empty_count": 0,
+          "raw_empty_rate": 0.0,
+          "raw_mean_size": 1.7666666666666666,
+          "raw_multiple_rate": 0.6904761904761905,
+          "fallback_count": 0,
+          "fallback_rate": 0.0,
+          "fallback_correct": 0,
+          "fallback_accuracy": null,
+          "final_hits": 200,
+          "final_coverage": 0.9523809523809523,
+          "final_mean_size": 1.7666666666666666,
+          "final_empty_rate": 0.0
+        },
+        {
+          "name": "MQTT DDoS Publish Flood",
+          "class": "MQTT",
+          "n": 71666,
+          "point_correct": 71608,
+          "point_accuracy": 0.9991906901459549,
+          "raw_hits": 68602,
+          "raw_coverage": 0.9572461139173387,
+          "raw_empty_count": 2914,
+          "raw_empty_rate": 0.04066084335668239,
+          "raw_mean_size": 0.959660089861301,
+          "raw_multiple_rate": 0.0003209332179834231,
+          "fallback_count": 2901,
+          "fallback_rate": 0.040479446320430885,
+          "fallback_correct": 2901,
+          "fallback_accuracy": 1.0,
+          "final_hits": 71503,
+          "final_coverage": 0.9977255602377697,
+          "final_mean_size": 1.000139536181732,
+          "final_empty_rate": 0.0001813970362515
+        },
+        {
+          "name": "MQTT DoS Connect Flood",
+          "class": "MQTT",
+          "n": 47371,
+          "point_correct": 47295,
+          "point_accuracy": 0.9983956429038864,
+          "raw_hits": 44925,
+          "raw_coverage": 0.9483650334592895,
+          "raw_empty_count": 2269,
+          "raw_empty_rate": 0.04789850330370902,
+          "raw_mean_size": 0.9527770154736019,
+          "raw_multiple_rate": 0.000654408815520044,
+          "fallback_count": 2251,
+          "fallback_rate": 0.04751852399147158,
+          "fallback_correct": 2251,
+          "fallback_accuracy": 1.0,
+          "final_hits": 47176,
+          "final_coverage": 0.995883557450761,
+          "final_mean_size": 1.0002955394650737,
+          "final_empty_rate": 0.00037997931223744485
+        },
+        {
+          "name": "MQTT DoS Publish Flood",
+          "class": "MQTT",
+          "n": 193,
+          "point_correct": 149,
+          "point_accuracy": 0.772020725388601,
+          "raw_hits": 0,
+          "raw_coverage": 0.0,
+          "raw_empty_count": 96,
+          "raw_empty_rate": 0.49740932642487046,
+          "raw_mean_size": 0.6010362694300518,
+          "raw_multiple_rate": 0.09844559585492228,
+          "fallback_count": 82,
+          "fallback_rate": 0.42487046632124353,
+          "fallback_correct": 82,
+          "fallback_accuracy": 1.0,
+          "final_hits": 82,
+          "final_coverage": 0.42487046632124353,
+          "final_mean_size": 1.0259067357512954,
+          "final_empty_rate": 0.07253886010362694
+        },
+        {
+          "name": "MQTT Malformed",
+          "class": "MQTT",
+          "n": 478,
+          "point_correct": 442,
+          "point_accuracy": 0.9246861924686193,
+          "raw_hits": 376,
+          "raw_coverage": 0.7866108786610879,
+          "raw_empty_count": 60,
+          "raw_empty_rate": 0.12552301255230125,
+          "raw_mean_size": 0.9100418410041841,
+          "raw_multiple_rate": 0.03556485355648536,
+          "fallback_count": 55,
+          "fallback_rate": 0.11506276150627615,
+          "fallback_correct": 55,
+          "fallback_accuracy": 1.0,
+          "final_hits": 431,
+          "final_coverage": 0.9016736401673641,
+          "final_mean_size": 1.0251046025104602,
+          "final_empty_rate": 0.010460251046025104
+        },
+        {
+          "name": "Recon OS Scan",
+          "class": "Recon",
+          "n": 16881,
+          "point_correct": 16771,
+          "point_accuracy": 0.9934837983531781,
+          "raw_hits": 15176,
+          "raw_coverage": 0.898998874474261,
+          "raw_empty_count": 1605,
+          "raw_empty_rate": 0.09507730584681003,
+          "raw_mean_size": 0.9096617498963332,
+          "raw_multiple_rate": 0.00438362656240744,
+          "fallback_count": 1584,
+          "fallback_rate": 0.09383330371423494,
+          "fallback_correct": 1583,
+          "fallback_accuracy": 0.9993686868686869,
+          "final_hits": 16759,
+          "final_coverage": 0.9927729399917067,
+          "final_mean_size": 1.003495053610568,
+          "final_empty_rate": 0.0012440021325750845
+        },
+        {
+          "name": "Recon Ping Sweep",
+          "class": "Recon",
+          "n": 9,
+          "point_correct": 0,
+          "point_accuracy": 0.0,
+          "raw_hits": 0,
+          "raw_coverage": 0.0,
+          "raw_empty_count": 0,
+          "raw_empty_rate": 0.0,
+          "raw_mean_size": 1.8888888888888888,
+          "raw_multiple_rate": 0.8888888888888888,
+          "fallback_count": 0,
+          "fallback_rate": 0.0,
+          "fallback_correct": 0,
+          "fallback_accuracy": null,
+          "final_hits": 0,
+          "final_coverage": 0.0,
+          "final_mean_size": 1.8888888888888888,
+          "final_empty_rate": 0.0
+        },
+        {
+          "name": "Recon Port Scan",
+          "class": "Recon",
+          "n": 97310,
+          "point_correct": 97200,
+          "point_accuracy": 0.9988695920254855,
+          "raw_hits": 94583,
+          "raw_coverage": 0.9719761586681739,
+          "raw_empty_count": 2617,
+          "raw_empty_rate": 0.026893433357311685,
+          "raw_mean_size": 0.9739903401500359,
+          "raw_multiple_rate": 0.0007912855821601069,
+          "fallback_count": 2617,
+          "fallback_rate": 0.026893433357311685,
+          "fallback_correct": 2617,
+          "fallback_accuracy": 1.0,
+          "final_hits": 97200,
+          "final_coverage": 0.9988695920254855,
+          "final_mean_size": 1.0008837735073477,
+          "final_empty_rate": 0.0
+        },
+        {
+          "name": "Recon Vulnerability Scan",
+          "class": "Recon",
+          "n": 1646,
+          "point_correct": 1585,
+          "point_accuracy": 0.9629404617253949,
+          "raw_hits": 468,
+          "raw_coverage": 0.284325637910085,
+          "raw_empty_count": 1120,
+          "raw_empty_rate": 0.6804374240583232,
+          "raw_mean_size": 0.3335358444714459,
+          "raw_multiple_rate": 0.012150668286755772,
+          "fallback_count": 1120,
+          "fallback_rate": 0.6804374240583232,
+          "fallback_correct": 1117,
+          "fallback_accuracy": 0.9973214285714286,
+          "final_hits": 1585,
+          "final_coverage": 0.9629404617253949,
+          "final_mean_size": 1.013973268529769,
+          "final_empty_rate": 0.0
+        }
+      ],
+      "reliability": {
+        "Top label": [
+          {
+            "bin": 3,
+            "n": 1,
+            "mean_probability": 0.24411870539188385,
+            "event_rate": 0.0
+          },
+          {
+            "bin": 4,
+            "n": 74,
+            "mean_probability": 0.3276520065359167,
+            "event_rate": 0.4189189189189189
+          },
+          {
+            "bin": 5,
+            "n": 961,
+            "mean_probability": 0.3694453656549384,
+            "event_rate": 0.4578563995837669
+          },
+          {
+            "bin": 6,
+            "n": 1131,
+            "mean_probability": 0.434203029179552,
+            "event_rate": 0.372236958443855
+          },
+          {
+            "bin": 7,
+            "n": 1016,
+            "mean_probability": 0.50137054591667,
+            "event_rate": 0.4340551181102362
+          },
+          {
+            "bin": 8,
+            "n": 897,
+            "mean_probability": 0.5650204022060934,
+            "event_rate": 0.5373467112597548
+          },
+          {
+            "bin": 9,
+            "n": 880,
+            "mean_probability": 0.6336100553247062,
+            "event_rate": 0.696590909090909
+          },
+          {
+            "bin": 10,
+            "n": 756,
+            "mean_probability": 0.7015067326328742,
+            "event_rate": 0.7751322751322751
+          },
+          {
+            "bin": 11,
+            "n": 1176,
+            "mean_probability": 0.7731847858854702,
+            "event_rate": 0.8792517006802721
+          },
+          {
+            "bin": 12,
+            "n": 1561,
+            "mean_probability": 0.8338042317026323,
+            "event_rate": 0.9083920563741191
+          },
+          {
+            "bin": 13,
+            "n": 3732,
+            "mean_probability": 0.9106713759713874,
+            "event_rate": 0.9697213290460879
+          },
+          {
+            "bin": 14,
+            "n": 653557,
+            "mean_probability": 0.9872068796268926,
+            "event_rate": 0.9999663380546762
+          }
+        ],
+        "Benign": [
+          {
+            "bin": 0,
+            "n": 656692,
+            "mean_probability": 0.002699430246751786,
+            "event_rate": 4.720630067063403e-05
+          },
+          {
+            "bin": 1,
+            "n": 475,
+            "mean_probability": 0.0975523619275344,
+            "event_rate": 0.02736842105263158
+          },
+          {
+            "bin": 2,
+            "n": 593,
+            "mean_probability": 0.1661788264625591,
+            "event_rate": 0.13827993254637436
+          },
+          {
+            "bin": 3,
+            "n": 635,
+            "mean_probability": 0.2304285476526876,
+            "event_rate": 0.42992125984251967
+          },
+          {
+            "bin": 4,
+            "n": 458,
+            "mean_probability": 0.30318915440526073,
+            "event_rate": 0.5021834061135371
+          },
+          {
+            "bin": 5,
+            "n": 672,
+            "mean_probability": 0.36458622721866485,
+            "event_rate": 0.6383928571428571
+          },
+          {
+            "bin": 6,
+            "n": 434,
+            "mean_probability": 0.4314503485019306,
+            "event_rate": 0.6612903225806451
+          },
+          {
+            "bin": 7,
+            "n": 367,
+            "mean_probability": 0.5032075017447043,
+            "event_rate": 0.6158038147138964
+          },
+          {
+            "bin": 8,
+            "n": 387,
+            "mean_probability": 0.5657478504710727,
+            "event_rate": 0.7260981912144703
+          },
+          {
+            "bin": 9,
+            "n": 555,
+            "mean_probability": 0.6332708364134436,
+            "event_rate": 0.8018018018018018
+          },
+          {
+            "bin": 10,
+            "n": 439,
+            "mean_probability": 0.6998911030200184,
+            "event_rate": 0.8086560364464692
+          },
+          {
+            "bin": 11,
+            "n": 530,
+            "mean_probability": 0.7661603270836597,
+            "event_rate": 0.9075471698113208
+          },
+          {
+            "bin": 12,
+            "n": 804,
+            "mean_probability": 0.8331806410604449,
+            "event_rate": 0.9365671641791045
+          },
+          {
+            "bin": 13,
+            "n": 1262,
+            "mean_probability": 0.9051136142572774,
+            "event_rate": 0.9572107765451664
+          },
+          {
+            "bin": 14,
+            "n": 1439,
+            "mean_probability": 0.9597924174825047,
+            "event_rate": 0.9937456567060459
+          }
+        ],
+        "DDoS": [
+          {
+            "bin": 0,
+            "n": 657390,
+            "mean_probability": 0.0037499220137249822,
+            "event_rate": 6.084668157410365e-06
+          },
+          {
+            "bin": 1,
+            "n": 2259,
+            "mean_probability": 0.09491108442999294,
+            "event_rate": 0.005754758742806552
+          },
+          {
+            "bin": 2,
+            "n": 1069,
+            "mean_probability": 0.16131430472638475,
+            "event_rate": 0.013096351730589336
+          },
+          {
+            "bin": 3,
+            "n": 1181,
+            "mean_probability": 0.23471726650004665,
+            "event_rate": 0.04572396274343776
+          },
+          {
+            "bin": 4,
+            "n": 1533,
+            "mean_probability": 0.2973577936956949,
+            "event_rate": 0.09849967384213959
+          },
+          {
+            "bin": 5,
+            "n": 745,
+            "mean_probability": 0.3663651665985184,
+            "event_rate": 0.26711409395973157
+          },
+          {
+            "bin": 6,
+            "n": 428,
+            "mean_probability": 0.4300850179290103,
+            "event_rate": 0.34813084112149534
+          },
+          {
+            "bin": 7,
+            "n": 248,
+            "mean_probability": 0.49846889126685356,
+            "event_rate": 0.28225806451612906
+          },
+          {
+            "bin": 8,
+            "n": 183,
+            "mean_probability": 0.5636242888664287,
+            "event_rate": 0.3442622950819672
+          },
+          {
+            "bin": 9,
+            "n": 159,
+            "mean_probability": 0.6331443010636095,
+            "event_rate": 0.32075471698113206
+          },
+          {
+            "bin": 10,
+            "n": 117,
+            "mean_probability": 0.701840057841733,
+            "event_rate": 0.4017094017094017
+          },
+          {
+            "bin": 11,
+            "n": 140,
+            "mean_probability": 0.7633443628038679,
+            "event_rate": 0.42857142857142855
+          },
+          {
+            "bin": 12,
+            "n": 151,
+            "mean_probability": 0.8295560088378704,
+            "event_rate": 0.46357615894039733
+          },
+          {
+            "bin": 13,
+            "n": 105,
+            "mean_probability": 0.9017470093000503,
+            "event_rate": 0.5333333333333333
+          },
+          {
+            "bin": 14,
+            "n": 34,
+            "mean_probability": 0.9537716472850126,
+            "event_rate": 0.7352941176470589
+          }
+        ],
+        "DoS": [
+          {
+            "bin": 0,
+            "n": 244582,
+            "mean_probability": 0.0025363416298446973,
+            "event_rate": 0.0053397224652672725
+          },
+          {
+            "bin": 1,
+            "n": 74,
+            "mean_probability": 0.09046476193376489,
+            "event_rate": 0.6486486486486487
+          },
+          {
+            "bin": 2,
+            "n": 39,
+            "mean_probability": 0.16490713029335707,
+            "event_rate": 0.9230769230769231
+          },
+          {
+            "bin": 3,
+            "n": 25,
+            "mean_probability": 0.22880719363689422,
+            "event_rate": 0.92
+          },
+          {
+            "bin": 4,
+            "n": 10,
+            "mean_probability": 0.2852946072816849,
+            "event_rate": 0.6
+          },
+          {
+            "bin": 5,
+            "n": 27,
+            "mean_probability": 0.3719850215646956,
+            "event_rate": 0.9259259259259259
+          },
+          {
+            "bin": 6,
+            "n": 7,
+            "mean_probability": 0.4454250591141837,
+            "event_rate": 1.0
+          },
+          {
+            "bin": 7,
+            "n": 8,
+            "mean_probability": 0.490721732378006,
+            "event_rate": 1.0
+          },
+          {
+            "bin": 8,
+            "n": 2,
+            "mean_probability": 0.5554448962211609,
+            "event_rate": 0.5
+          },
+          {
+            "bin": 10,
+            "n": 3,
+            "mean_probability": 0.7269545396169027,
+            "event_rate": 1.0
+          },
+          {
+            "bin": 12,
+            "n": 1,
+            "mean_probability": 0.8132187724113464,
+            "event_rate": 1.0
+          },
+          {
+            "bin": 13,
+            "n": 2,
+            "mean_probability": 0.8722646832466125,
+            "event_rate": 1.0
+          },
+          {
+            "bin": 14,
+            "n": 420962,
+            "mean_probability": 0.9895226736786618,
+            "event_rate": 1.0
+          }
+        ],
+        "MITM": [
+          {
+            "bin": 0,
+            "n": 660302,
+            "mean_probability": 0.002988251312073486,
+            "event_rate": 4.543375606919258e-06
+          },
+          {
+            "bin": 1,
+            "n": 1591,
+            "mean_probability": 0.09496141179674905,
+            "event_rate": 0.00251414204902577
+          },
+          {
+            "bin": 2,
+            "n": 833,
+            "mean_probability": 0.16384445556572505,
+            "event_rate": 0.003601440576230492
+          },
+          {
+            "bin": 3,
+            "n": 571,
+            "mean_probability": 0.23341044731399016,
+            "event_rate": 0.005253940455341506
+          },
+          {
+            "bin": 4,
+            "n": 886,
+            "mean_probability": 0.3024810996940927,
+            "event_rate": 0.019187358916478554
+          },
+          {
+            "bin": 5,
+            "n": 547,
+            "mean_probability": 0.3663824958491805,
+            "event_rate": 0.043875685557586835
+          },
+          {
+            "bin": 6,
+            "n": 508,
+            "mean_probability": 0.432211447712474,
+            "event_rate": 0.0610236220472441
+          },
+          {
+            "bin": 7,
+            "n": 239,
+            "mean_probability": 0.4992421843017993,
+            "event_rate": 0.11297071129707113
+          },
+          {
+            "bin": 8,
+            "n": 138,
+            "mean_probability": 0.5641365647315979,
+            "event_rate": 0.17391304347826086
+          },
+          {
+            "bin": 9,
+            "n": 34,
+            "mean_probability": 0.6290216323207406,
+            "event_rate": 0.35294117647058826
+          },
+          {
+            "bin": 10,
+            "n": 21,
+            "mean_probability": 0.6979702824638003,
+            "event_rate": 0.38095238095238093
+          },
+          {
+            "bin": 11,
+            "n": 16,
+            "mean_probability": 0.7710824497044086,
+            "event_rate": 0.375
+          },
+          {
+            "bin": 12,
+            "n": 20,
+            "mean_probability": 0.8241820693016052,
+            "event_rate": 0.75
+          },
+          {
+            "bin": 13,
+            "n": 29,
+            "mean_probability": 0.8987271950162691,
+            "event_rate": 0.896551724137931
+          },
+          {
+            "bin": 14,
+            "n": 7,
+            "mean_probability": 0.9462636283465794,
+            "event_rate": 1.0
+          }
+        ],
+        "MQTT": [
+          {
+            "bin": 0,
+            "n": 545552,
+            "mean_probability": 0.002000470998939359,
+            "event_rate": 0.00018330058362905829
+          },
+          {
+            "bin": 1,
+            "n": 161,
+            "mean_probability": 0.09224750837368995,
+            "event_rate": 0.14906832298136646
+          },
+          {
+            "bin": 2,
+            "n": 143,
+            "mean_probability": 0.1584569457527641,
+            "event_rate": 0.08391608391608392
+          },
+          {
+            "bin": 3,
+            "n": 52,
+            "mean_probability": 0.23773114669781464,
+            "event_rate": 0.1346153846153846
+          },
+          {
+            "bin": 4,
+            "n": 82,
+            "mean_probability": 0.29780586827092054,
+            "event_rate": 0.4024390243902439
+          },
+          {
+            "bin": 5,
+            "n": 81,
+            "mean_probability": 0.3684585616912371,
+            "event_rate": 0.43209876543209874
+          },
+          {
+            "bin": 6,
+            "n": 49,
+            "mean_probability": 0.435683831876638,
+            "event_rate": 0.7755102040816326
+          },
+          {
+            "bin": 7,
+            "n": 149,
+            "mean_probability": 0.5036521411982159,
+            "event_rate": 0.738255033557047
+          },
+          {
+            "bin": 8,
+            "n": 183,
+            "mean_probability": 0.5656446019808451,
+            "event_rate": 0.5956284153005464
+          },
+          {
+            "bin": 9,
+            "n": 127,
+            "mean_probability": 0.637113465568212,
+            "event_rate": 0.7874015748031497
+          },
+          {
+            "bin": 10,
+            "n": 171,
+            "mean_probability": 0.7053700218423765,
+            "event_rate": 0.9824561403508771
+          },
+          {
+            "bin": 11,
+            "n": 462,
+            "mean_probability": 0.7843783161082825,
+            "event_rate": 0.9935064935064936
+          },
+          {
+            "bin": 12,
+            "n": 464,
+            "mean_probability": 0.8364847532377161,
+            "event_rate": 0.9870689655172413
+          },
+          {
+            "bin": 13,
+            "n": 2244,
+            "mean_probability": 0.9147812076271536,
+            "event_rate": 0.9968805704099821
+          },
+          {
+            "bin": 14,
+            "n": 115822,
+            "mean_probability": 0.9763692617683986,
+            "event_rate": 0.9999654642468616
+          }
+        ],
+        "Recon": [
+          {
+            "bin": 0,
+            "n": 550125,
+            "mean_probability": 0.002157707249301227,
+            "event_rate": 0.00048534423994546694
+          },
+          {
+            "bin": 1,
+            "n": 33,
+            "mean_probability": 0.09171456324331688,
+            "event_rate": 0.24242424242424243
+          },
+          {
+            "bin": 2,
+            "n": 8,
+            "mean_probability": 0.16660268604755402,
+            "event_rate": 0.5
+          },
+          {
+            "bin": 3,
+            "n": 3,
+            "mean_probability": 0.21755407253901163,
+            "event_rate": 0.3333333333333333
+          },
+          {
+            "bin": 5,
+            "n": 9,
+            "mean_probability": 0.37182552615801495,
+            "event_rate": 1.0
+          },
+          {
+            "bin": 6,
+            "n": 10,
+            "mean_probability": 0.4557155281305313,
+            "event_rate": 1.0
+          },
+          {
+            "bin": 7,
+            "n": 8,
+            "mean_probability": 0.5275326818227768,
+            "event_rate": 0.125
+          },
+          {
+            "bin": 8,
+            "n": 4,
+            "mean_probability": 0.56523497402668,
+            "event_rate": 1.0
+          },
+          {
+            "bin": 9,
+            "n": 5,
+            "mean_probability": 0.628288996219635,
+            "event_rate": 1.0
+          },
+          {
+            "bin": 10,
+            "n": 5,
+            "mean_probability": 0.703019118309021,
+            "event_rate": 1.0
+          },
+          {
+            "bin": 11,
+            "n": 28,
+            "mean_probability": 0.7718579577548164,
+            "event_rate": 1.0
+          },
+          {
+            "bin": 12,
+            "n": 121,
+            "mean_probability": 0.8347308039665222,
+            "event_rate": 1.0
+          },
+          {
+            "bin": 13,
+            "n": 90,
+            "mean_probability": 0.9012456668747796,
+            "event_rate": 1.0
+          },
+          {
+            "bin": 14,
+            "n": 115293,
+            "mean_probability": 0.9899932247794174,
+            "event_rate": 1.0
+          }
+        ]
+      },
+      "confusion": [
+        [
+          5829,
+          251,
+          0,
+          440,
+          4,
+          0
+        ],
+        [
+          148,
+          580,
+          0,
+          292,
+          6,
+          0
+        ],
+        [
+          500,
+          527,
+          421006,
+          230,
+          158,
+          7
+        ],
+        [
+          13,
+          42,
+          0,
+          155,
+          0,
+          0
+        ],
+        [
+          70,
+          110,
+          4,
+          30,
+          119494,
+          0
+        ],
+        [
+          102,
+          90,
+          0,
+          81,
+          17,
+          115556
+        ]
+      ],
+      "conformal": {
+        "thresholds": [
+          0.7387182712554932,
+          0.7684472799301147,
+          0.011430740356445312,
+          0.7965911775827408,
+          0.053136348724365234,
+          0.012192308902740479
+        ],
+        "reference_sizes": [
+          5219,
+          821,
+          337942,
+          169,
+          95766,
+          92677
+        ]
+      }
+    }
+  }
+}

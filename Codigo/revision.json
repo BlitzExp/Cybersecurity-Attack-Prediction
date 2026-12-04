@@ -1,0 +1,31 @@
+{
+  "seeds": [42, 43, 44],
+  "test_fraction": 0.20,
+  "calibration_fraction_of_development": 0.20,
+  "oof_folds": 3,
+  "xgboost": {
+    "tree_method": "hist",
+    "n_estimators": 24,
+    "max_depth": 5,
+    "learning_rate": 0.2,
+    "max_bin": 64,
+    "min_child_weight": 1
+  },
+  "meta_max_iter": 2000,
+  "configurations": {
+    "C1": {"multipliers": {}, "smote": {}, "mondrian": false},
+    "C2": {"multipliers": {"MITM": 10}, "smote": {}, "mondrian": true},
+    "C3": {"multipliers": {"MITM": 5, "DDoS": 3}, "smote": {}, "mondrian": true},
+    "C4": {"multipliers": {}, "smote": {"DDoS": 20000, "MITM": 10000}, "mondrian": true}
+  },
+  "smote_neighbors": 5,
+  "alpha": 0.05,
+  "fallback_min_probability": 0.55,
+  "calibration_bins": 15,
+  "grouped_configuration": "C4",
+  "grouped_seed": 42,
+  "holdouts": {
+    "icmp": ["DDoS ICMP Flood", "DoS ICMP Flood", "MQTT Malformed", "Recon Vulnerability Scan"],
+    "udp": ["DDoS UDP Flood", "DoS UDP Flood", "MQTT DoS Publish Flood", "Recon OS Scan"]
+  }
+}

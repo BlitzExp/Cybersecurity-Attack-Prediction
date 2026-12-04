@@ -1,0 +1,371 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[english]{babel}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{amsmath,amssymb,booktabs,graphicx,tabularx,xurl}
+\usepackage[hidelinks]{hyperref}
+\makeatletter
+\newcommand{\tabinput}[1]{\@@input #1 }
+\makeatother
+\setlength{\belowcaptionskip}{6pt}
+\clubpenalty=10000
+\widowpenalty=10000
+
+\title{Multi-View Stacking with Conformal Prediction for Intrusion Detection in IoMT Networks}
+\author{}
+\date{}
+\input{Results/tables/headline}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Intrusion detection for Internet of Medical Things (IoMT) networks requires distinguishing rare attacks from routine traffic and communicating uncertainty in individual alerts. We evaluate multi-view stacking and a matched XGBoost baseline on 3.33 million CIC-BCCC-NRC IoMT-2024 flows. The split-conformal protocol reserves original calibration and test flows before oversampling and trains the stacking meta-model on out-of-fold probabilities. Across three random splits, SMOTE stacking achieved \StackingMacroF{} macro-F1, \StackingCoverage{} raw set coverage, and \StackingFinalCoverage{} empirical coverage after fallback. The matched XGBoost model achieved \XGBoostMacroF{} macro-F1 and \XGBoostCoverage{} raw coverage.
+MITM remained difficult for point classification despite frequent inclusion in the conformal sets. On the withheld MQTT DoS Publish Flood scenario, raw coverage was 2.83\% for stacking and 1.36\% for XGBoost. The random-split results support class-level uncertainty reporting, while the scenario holdouts expose failure modes hidden by those averages.
+\end{abstract}
+
+\section{Introduction}
+\label{sec:introduction}
+
+A network intrusion detector can achieve high overall accuracy while misclassifying a large share of rare attacks. In an IoMT environment, an attack label can determine whether an operator investigates device impersonation, a network flood, or a misbehaving application. These responses have different costs, particularly when intervention can interrupt clinical communications.
+
+We study whether separating flow descriptors into views improves classification relative to a conventional tree ensemble and whether class-conditional conformal sets retain the true label for rare attack classes. We compare four configurations and two architectures on matched partitions. We also withhold complete traffic scenarios to measure how point performance and prediction-set coverage change when test scenarios differ from those seen during development.
+
+\section{Related Work}
+\label{sec:related-work}
+
+The CIC-BCCC-NRC TabularIoTAttack-2024 collection provides labeled CICFlowMeter descriptors across several IoT settings. Sasi et al.~\cite{sasi2025} evaluated a neural classifier on this collection, including its IoMT traffic. XGBoost~\cite{chen2016} provides a tree-based comparator for these tabular features. Stacked generalization uses predictions from first-level learners as inputs to a second-level learner~\cite{wolpert1992}. Garcia-Ceja et al.~\cite{garcia2018} applied stacking to distinct sensor views. Here each view summarizes the same flow record, so a single classifier can also learn interactions across views directly.
+
+Conformal prediction turns classifier scores into sets of plausible labels through ranks on held-out labeled data~\cite{vovk2005}. Jordaney et al.~\cite{jordaney2017} used conformal evaluation to identify low-confidence malware classifications under concept drift. Arepalli et al.~\cite{arepalli2026} applied conformal sets to network intrusion triage and evaluated unseen attacks through a separate novelty analysis. Both studies motivate measuring the workload and error associated with uncertain outputs.
+
+Under class imbalance, marginal coverage can conceal undercoverage for rare classes. Mondrian conformal prediction stratifies calibration scores by a prespecified partition~\cite{vovk2003}. Ding et al.~\cite{ding2023} examined the trade-off between class-conditional coverage and set size when per-class calibration data are scarce. SMOTE~\cite{chawla2002} can change the decision surface by adding minority examples during fitting. Reserving original calibration flows allows conformity ranks to reflect observed traffic. Probability reliability is a separate property of the underlying classifier and can be assessed with proper scores and reliability diagrams~\cite{guo2017}.
+
+\section{Dataset}
+\label{sec:dataset}
+
+\subsection{Description and Source}
+
+We use the supplied cleaned CIC-BCCC-NRC IoMT-2024 subset of the CIC-BCCC-NRC Tabular\allowbreak IoT\allowbreak Attack-2024 collection~\cite{cic_tabular,sasi2025}. The archive contains 15 CSV files whose names identify the traffic scenarios. We use these names for labeling and grouped evaluation.
+
+\subsection{Classes and Distribution}
+
+The labels are Benign, distributed denial of service (DDoS), denial of service (DoS), man in the middle (MITM), Message Queuing Telemetry Transport (MQTT), and reconnaissance (Recon). The DDoS label includes ICMP and UDP flooding, while DoS includes TCP, ICMP, and UDP flooding. All MQTT-related scenarios, including MQTT DDoS Publish Flood, belong to MQTT. MITM consists of ARP spoofing from a single source file. DoS accounts for about 63.45\% of the observations, while MITM accounts for about 0.032\% (Table~\ref{tab:dataset-classes}).
+
+\begin{table}[htbp]
+\centering
+\caption{Original flows by class and partition for random split seed 42, before training resampling.}
+\label{tab:dataset-classes}
+\small
+\begin{tabular}{lrrrrr}
+\toprule
+Class & Observations & Share (\%) & Training & Calibration & Test \\
+\midrule
+\tabinput{Results/tables/dataset}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Preprocessing and Data Partitioning}
+\label{sec:protocol}
+
+The loader aligns named numeric descriptors across scenario files, substitutes zeros for unavailable and non-finite values, and excludes flow identifiers, IP addresses, timestamps, label fields, and unnamed columns. The models use unscaled features. Scenario identities are retained as evaluation metadata.
+
+For seeds 42, 43, and 44, a stratified random split reserves 20\% of original rows for testing. A second stratified split reserves 20\% of the remaining rows for calibration, yielding approximately 64\% training, 16\% calibration, and 20\% testing. All configurations share the original row assignments for each seed. Row identifiers are checked for disjointness, and partition-level class and scenario counts are recorded.
+
+Two tests reserve entire scenario files. The ICMP split withholds DDoS ICMP Flood, DoS ICMP Flood, MQTT Malformed, and Recon Vulnerability Scan. The UDP split withholds DDoS UDP Flood, DoS UDP Flood, MQTT DoS Publish Flood, and Recon OS Scan. The other files supply training and calibration, with all six labels represented in both partitions. Benign and MITM each have a single file, so the scenario-level tests focus on the other four classes. The archives provide IP addresses but lack a verified device-to-flow mapping for device-disjoint evaluation.
+
+\section{Feature Extraction and View Generation}
+\label{sec:features}
+
+We partition the 73 named numeric flow descriptors into the views in Table~\ref{tab:views}. Assignment follows feature-name rules in the indicated order. For example, header lengths match Volume before Network, and columns with no match form Other. The baseline receives the same descriptors in a single matrix.
+
+\begin{table}[htbp]
+\centering
+\caption{Feature views and column counts. The experiment manifest lists every assigned descriptor.}
+\label{tab:views}
+\begin{tabularx}{\linewidth}{lXr}
+\toprule
+View & Main descriptors & Columns \\
+\midrule
+\tabinput{Results/tables/views}
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{Method}
+\label{sec:method}
+
+\subsection{Multi-View Stacking}
+\label{sec:stacking}
+
+Three stratified folds within the training partition generate out-of-fold probabilities. In each fold, one XGBoost classifier per view fits on the other two folds and predicts the original validation flows. A multinomial logistic meta-model with inverse-frequency class weights fits the concatenated probability vectors. Each original training flow contributes one out-of-fold vector. The first-level models are refitted on the full training partition to generate probabilities for calibration and testing. The baseline is a single XGBoost fitted on the full training partition with the same first-level weighting and resampling rules.
+
+The revised experiment uses fixed, shared histogram-based tree settings with 24 boosting rounds, a maximum depth of five, a learning rate of 0.2, up to 64 histogram bins, and a minimum child weight of one. This controls tree settings across comparisons and avoids reuse of validation labels in hyperparameter selection. The comparison concerns the specified settings.
+
+\subsection{Class Imbalance}
+
+All tree models use inverse-frequency class weights computed on the rows supplied to that fit. C1 applies balanced weights and pooled calibration. C2 multiplies the MITM weight by 10. C3 multiplies the MITM weight by 5 and the DDoS weight by 3. C4 uses balanced weights after SMOTE without additional multipliers. C2--C4 use label-conditional calibration. For C4, SMOTE targets 20,000 DDoS and 10,000 MITM examples per fit using five nearest neighbors. It runs separately within each fold's fitting rows and again on the full training partition. The out-of-fold validation, meta-model training, conformal calibration, and test partitions contain only original flows.
+
+\subsection{Conformal Prediction and Decision Policy}
+\label{sec:conformal}
+
+Let \(\hat p_c(x)\) be the fitted classifier's probability for candidate label \(c\). The nonconformity score is \(s(x,c)=1-\hat p_c(x)\). The Mondrian reference sample for \(c\) consists of scores \(s(x_i,c)\) from calibration flows whose observed label is \(c\). For \(n_c\) such flows, define
+\[
+k_c=\left\lceil(n_c+1)(1-\alpha)\right\rceil,\qquad
+C_\alpha(x)=\{c:s(x,c)\leq q_c\},
+\]
+where \(q_c\) is the \(k_c\)-th smallest reference score and is \(+\infty\) when \(k_c>n_c\). We use \(\alpha=0.05\) and include ties at the threshold. C1 uses the analogous threshold on pooled true-label scores.
+
+Conditional on the fitted scoring rule, if calibration and future test scores are exchangeable within each true label, the rank argument yields \(\Pr\{Y\in C_\alpha(X)\mid Y=c\}\geq 1-\alpha\) for each label \(c\). The probability averages over calibration scores and a future test draw. The rank argument allows the use of imperfect probability estimates as scores. C1 targets marginal coverage under exchangeability of pooled scores. Coverage for a specific flow or a scenario within a label does not follow from either guarantee. Correlated flows within captures and distribution changes between scenarios can limit how well the guarantee describes deployment traffic.
+
+The policy first returns the raw set. For empty sets, it issues the highest-probability label if its probability is at least 0.55, the threshold used in the original workflow. Deterministic sets at lower confidence levels are subsets of the initial set, so they cannot resolve emptiness. Adding a label to an empty set preserves all raw-set hits, so the augmented sets inherit the same coverage lower bound under exchangeability. The measured coverage after the policy includes fallback, and the accuracy of the issued fallback labels is an empirical property.
+
+\section{Experiments and Results}
+\label{sec:experiments}
+
+\subsection{Experimental Configurations and Metrics}
+
+We report means and sample standard deviations across three random seeds. The test subsets can overlap, so the standard deviations describe run-to-run variability. The grouped runs evaluate C4 for both models and compare each held-out scenario with its seed-42 random-test subset.
+
+Point metrics use the highest-probability label. Macro-F1 gives each tested class equal weight. Raw coverage divides the number of sets containing the true label by all original test flows, including empty sets as misses. Fallback usage uses the same denominator, while fallback accuracy is conditional on a label being issued. Mean set size includes empty sets. Probability diagnostics include multiclass negative log likelihood, the multiclass Brier score (the sum of squared errors across labels, averaged over flows), and expected calibration error (ECE) with 15 equal-width bins. We compute ECE for top-label confidence and each class against all others, and report the unweighted mean of those classwise values.
+
+\subsection{Classification and Prediction Sets}
+\label{sec:classification-results}
+
+\begin{table}[htbp]
+\centering
+\caption{Random-split point classification across three seeds. Values are means and sample standard deviations in percentage points.}
+\label{tab:classification}
+\small
+\begin{tabular}{llrr}
+\toprule
+Config. & Model & Macro-F1 (\%) & Accuracy (\%) \\
+\midrule
+\tabinput{Results/tables/classification}
+\bottomrule
+\end{tabular}
+\end{table}
+
+The matched comparison depended on the class-imbalance configuration (Table~\ref{tab:classification}). In C4, stacking averaged \StackingMacroF{} macro-F1 versus \XGBoostMacroF{} for XGBoost, a paired difference of \(-2.37\pm0.48\) percentage points over the three seeds. C2 and C3 favored stacking by \(1.28\pm0.59\) and \(0.95\pm0.16\) points, respectively. C1 favored XGBoost by \(1.67\pm0.46\) points. Under C2, the higher MITM weight gave the XGBoost baseline 95.87\% MITM recall but 11.27\% MITM F1, illustrating the cost of the extra MITM predictions.
+
+\begin{table}[htbp]
+\centering
+\caption{Random-split set coverage and fallback. Rate columns show means and sample standard deviations in percentage points. Fallback accuracy pools issued labels over the three seeds and is undefined for zero issues.}
+\label{tab:sets}
+\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{llrrrrrr}
+\toprule
+& & \multicolumn{2}{c}{Raw sets} & \multicolumn{3}{c}{Fallback} & Final sets \\
+\cmidrule(lr){3-4}\cmidrule(lr){5-7}\cmidrule(l){8-8}
+Config. & Model & Cover (\%) & Empty (\%) & Usage (\%) & Acc. (\%) & Count & Cover (\%) \\
+\midrule
+\tabinput{Results/tables/sets}
+\bottomrule
+\end{tabular}
+\end{table}
+
+C1 stacking reached about 95.07\% pooled raw coverage on average and covered zero MITM and zero DDoS flows in every random split. The same pooled rule applied to XGBoost covered at most 1.66\% of either rare class in any split. These outcomes expose the dependence of pooled coverage on high-support classes (Table~\ref{tab:sets}).
+
+Across the random splits, C4 stacking had \StackingEmpty{} empty raw sets and used fallback on \StackingFallback{} of test flows (Table~\ref{tab:sets}). The pooled fallback accuracy was 99.83\%, with 147 incorrect labels out of 86,925 issued predictions. Empirical coverage rose from \StackingCoverage{} to \StackingFinalCoverage{}. The matched XGBoost had \XGBoostEmpty{} empty raw sets and \XGBoostFinalCoverage{} coverage after fallback. The minority-class results show where these aggregate gains accumulated.
+
+\begin{table}[htbp]
+\centering
+\caption{Random-split C4 performance by true class. Test counts are per seed. Metrics are means and sample standard deviations.}
+\label{tab:classes}
+\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{llrrrrr}
+\toprule
+True class & Model & Test flows & F1 (\%) & Raw cover (\%) & Raw size & Final cover (\%) \\
+\midrule
+\tabinput{Results/tables/classes}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{Results/figures/class_performance.pdf}
+\caption{C4 recall and raw conformal coverage by true label on the random splits. Error bars show one sample standard deviation over seeds.}
+\label{fig:classes}
+\end{figure}
+
+For C4 stacking, DoS, MQTT, and Recon each exceeded 99.7\% point F1. MITM reached 20.37\% F1 with 69.52\% recall and 11.95\% precision. The most frequent source of false MITM alerts was benign traffic, which accounted for 1,285 of 3,239 false positives across the three splits. Meanwhile, 149 of 630 MITM test appearances were classified as DDoS. The matched XGBoost also struggled on MITM (21.88\% F1). Stacking had higher DDoS recall (62.28\% versus 55.62\%) and lower DDoS precision (22.96\% versus 34.43\%), yielding lower DDoS F1.
+
+The prediction sets covered 94.60\% of MITM and 96.13\% of DDoS flows for C4 stacking, with mean set sizes of 1.88 and 1.92, respectively (Table~\ref{tab:classes} and Fig.~\ref{fig:classes}). Each split had 210 MITM and 1,026 DDoS test flows. One additional covered MITM flow changes the observed MITM coverage by 0.48 percentage points. The matched XGBoost covered 96.19\% of MITM and 96.26\% of DDoS flows, with mean set sizes of 1.83 and 1.89. Coverage therefore reflected retention of minority labels in sets even when point classifiers frequently misidentified them. For both architectures, fallback added no true-label hits for either minority class.
+
+Table~\ref{tab:scenarios} shows that the label-level averages also obscure differences between DDoS variants. Stacking covered 97.68\% of DDoS ICMP Flood and 94.61\% of DDoS UDP Flood in the random test splits. Their mean set sizes were 1.97 and 1.86, respectively.
+
+\begin{table}[htbp]
+\centering
+\caption{Random-split C4 raw conformal sets by source-file scenario.
+Counts show the range across seeds, and metrics are averaged across seeds.}
+\label{tab:scenarios}
+\footnotesize
+\begin{tabular}{lrrrrr}
+\toprule
+& & \multicolumn{2}{c}{Stacking} & \multicolumn{2}{c}{XGBoost} \\
+\cmidrule(lr){3-4}\cmidrule(l){5-6}
+Scenario & Test flows & Cover (\%) & Size & Cover (\%) & Size \\
+\midrule
+\tabinput{Results/tables/scenarios}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Probability Calibration}
+
+C4 stacking yielded lower log loss (0.02709 versus 0.03068) and lower top-label ECE (0.00131 versus 0.01388) than the matched XGBoost. XGBoost yielded the lower Brier score (0.00739 versus 0.00872). Thus the probability diagnostics favor different models depending on the metric. Table~\ref{tab:probabilities} summarizes results across configurations. Figure~\ref{fig:reliability} shows how the top-label curve can look closer to the reference diagonal than the classwise curves for DDoS and MITM. Many flows are negative for either class, so a low aggregate one-versus-rest ECE can mask errors in high-probability bins with few observations.
+
+\begin{table}[!htbp]
+\centering
+\caption{Random-split probability diagnostics, averaged across seeds.}
+\label{tab:probabilities}
+\small
+\begin{tabular}{llrrrr}
+\toprule
+Config. & Model & Log loss & Brier & Top-label ECE & Macro class ECE \\
+\midrule
+\tabinput{Results/tables/probabilities}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[!htbp]
+\centering
+\includegraphics[width=\linewidth]{Results/figures/probability_calibration.pdf}
+\caption{C4 reliability for top-label confidence and for the DDoS and MITM probabilities against all other labels. Bin statistics are pooled across the random splits. Larger marks represent more predictions. The dashed line indicates perfect reliability.}
+\label{fig:reliability}
+\end{figure}
+
+\subsection{Generalization to Held-Out Scenarios}
+
+\begin{table}[htbp]
+\centering
+\caption{C4 on source-file scenarios. The random evaluation uses the seed-42 test subset of each file. The grouped evaluation tests its entire file, with the scenario withheld from training and calibration.}
+\label{tab:holdouts}
+\footnotesize\setlength{\tabcolsep}{3pt}
+\begin{tabular}{llrrrrrr}
+\toprule
+& & \multicolumn{2}{c}{Test flows} & \multicolumn{2}{c}{Recall (\%)} &
+\multicolumn{2}{c}{Raw cover (\%)} \\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}\cmidrule(l){7-8}
+Scenario & Model & Random & Grouped & Random & Grouped & Random & Grouped \\
+\midrule
+\tabinput{Results/tables/holdouts}
+\bottomrule
+\end{tabular}
+\end{table}
+
+For stacked C4, DDoS ICMP Flood raw coverage fell from 98.02\% on the random-test subset to 89.11\% when the entire file was held out, while recall fell from 61.26\% to 47.14\%. XGBoost DDoS ICMP recall fell from 56.32\% to 40.13\%, and raw coverage fell from 97.04\% to 92.05\%. Neither model covered a DoS ICMP Flood flow in its raw set under either protocol, despite the high overall DoS F1 in Table~\ref{tab:classes}. This scenario has only 2,107 observations out of more than 2.1 million for DoS.
+
+Coverage also varied sharply among scenarios within Recon. Stacking correctly labeled more than 96\% of Recon Vulnerability Scan flows by argmax in both protocols, while its raw sets covered 0.06\% of the random-test flows and 43.25\% of the held-out file. Its empirical post-fallback coverage on these flows exceeded 96\% under both protocols. The discrepancy illustrates the influence of a threshold calibrated for the entire Recon label, most of whose flows come from Recon Port Scan.
+On DDoS UDP Flood, both models lost recall and coverage after the holdout. Stacking raw coverage fell from 95.00\% to 87.77\%, while XGBoost fell from 95.96\% to 76.71\%. MQTT DoS Publish Flood was especially sensitive to the split. Stacking recall fell from 82.89\% to 27.70\% and raw coverage fell from 72.73\% to 2.83\%. XGBoost recall fell from 86.10\% to 32.63\%, with only 1.36\% raw coverage on the held-out file. Fallback brought empirical coverage on that file to 11.02\% and 5.77\%, respectively. Fallback therefore recovered only a small portion of the missed flows on this scenario.
+
+\section{Discussion}
+\label{sec:limitations}
+
+The original C4 evaluation reported 99.86\% empirical coverage after its decision policy and 4.90\% fallback usage. These are historical results~\cite{repository}. The original C4 implementation used predicted-label bins and applied SMOTE before reserving calibration and constructing the out-of-fold partitions. The corrected experiment changes the calibration sample, the scoring categories, the tree settings, and the decision procedure. The two evaluations therefore compare complete procedures. C1 through C4 also change class weighting or the conformal reference sample, so their differences do not isolate SMOTE.
+
+A wrong singleton can route traffic to an inappropriate response. Labeling ARP spoofing as benign risks suppressing investigation, while mistaking benign traffic for a flood could trigger disruptive throttling. Empty sets preserve uncertainty and can prompt review or additional telemetry, at the cost of greater analyst workload. Multi-label sets preserve multiple hypotheses but can delay an automated choice. Fallback trades some abstention for additional singleton outputs and can assign a confident label to traffic the raw set had rejected. Its accuracy and case count quantify part of that operational trade-off.
+The C4 fallback gains accrued mainly to high-support classes. For MITM and DDoS, prediction sets were often larger than one label, and fallback did not increase coverage. The difference between point F1 and set coverage makes it important to evaluate alert routing and uncertainty handling as distinct operational outcomes. The supplied cleaned files also differ in which descriptors they retain. Zero filling can preserve source-file signatures, and a random row split can reuse those signatures and other capture-specific patterns across partitions.
+
+Scenario holdouts establish within-collection evidence for the specified groups. The archives lack the provenance needed to evaluate independently captured MITM traffic or generalization across verified devices or hospitals. Such tests would require capture and device identifiers and a calibration sample representative of the intended deployment.
+
+\section{Conclusions}
+\label{sec:conclusions}
+
+Reserving original calibration and test flows and confining SMOTE to model fitting allowed class-conditional coverage to be evaluated on unmodified traffic. The Mondrian C4 sets retained MITM and DDoS labels much more often than the pooled C1 sets, while point classification and set size still exposed limitations for these minority classes. The matched XGBoost baseline had higher C4 macro-F1, and C4 stacking had lower top-label calibration error. The scenario holdouts showed substantial degradation for particular DDoS and MQTT variants. These outcomes support reporting raw sets, fallback decisions, and scenario-level performance together when assessing this detector.
+
+The implementation, experiment configuration, and results are available in the project repository~\cite{repository}.
+
+\begin{thebibliography}{99}
+
+\bibitem{cic_tabular}
+Canadian Institute for Cybersecurity.
+\textit{CIC-BCCC-NRC TabularIoTAttack-2024}.
+University of New Brunswick.
+Available at:
+\url{https://www.unb.ca/cic/datasets/tabular-iot-attack-2024.html}.
+
+\bibitem{sasi2025}
+T. Sasi, A. H. Lashkari, R. Lu, P. Xiong, and S. Iqbal.
+``An efficient self attention-based 1D-CNN-LSTM network
+for IoT attack detection and identification using
+network traffic.''
+\textit{Journal of Information and Intelligence},
+vol. 3, pp. 375--400, 2025.
+Published online in 2024.
+\url{https://doi.org/10.1016/j.jiixd.2024.09.001}.
+
+\bibitem{garcia2018}
+E. Garcia-Ceja, C. E. Galv\'an-Tejada, and R. Brena.
+``Multi-view stacking for activity recognition with sound and
+accelerometer data.''
+\textit{Information Fusion}, vol. 40, pp. 45--56, 2018.
+\url{https://doi.org/10.1016/j.inffus.2017.06.004}.
+
+\bibitem{wolpert1992}
+D. H. Wolpert.
+``Stacked generalization.''
+\textit{Neural Networks}, vol. 5, no. 2, pp. 241--259, 1992.
+\url{https://doi.org/10.1016/S0893-6080(05)80023-1}.
+
+\bibitem{vovk2005}
+V. Vovk, A. Gammerman, and G. Shafer.
+\textit{Algorithmic Learning in a Random World}.
+Springer, 2005.
+\url{https://doi.org/10.1007/b106715}.
+
+\bibitem{chen2016}
+T. Chen and C. Guestrin.
+``XGBoost: A scalable tree boosting system.''
+In \textit{Proceedings of the 22nd ACM SIGKDD International
+Conference on Knowledge Discovery and Data Mining},
+pp. 785--794, 2016.
+\url{https://doi.org/10.1145/2939672.2939785}.
+
+\bibitem{chawla2002}
+N. V. Chawla, K. W. Bowyer, L. O. Hall, and W. P. Kegelmeyer.
+``SMOTE: Synthetic minority over-sampling technique.''
+\textit{Journal of Artificial Intelligence Research},
+vol. 16, pp. 321--357, 2002.
+\url{https://doi.org/10.1613/jair.953}.
+
+\bibitem{vovk2003}
+V. Vovk, D. Lindsay, I. Nouretdinov, and A. Gammerman.
+``Mondrian confidence machine.''
+On-line Compression Modelling Project, Working Paper 4, 2003.
+\url{https://alrw.net/old/04.pdf}.
+
+
+\bibitem{jordaney2017}
+R. Jordaney et al.
+Transcend: Detecting concept drift in malware classification models.
+In \textit{USENIX Security}, pp. 625--642, 2017.
+\url{https://www.usenix.org/conference/usenixsecurity17/technical-sessions/presentation/jordaney}.
+
+\bibitem{arepalli2026}
+S. V. Arepalli, U. S. G. Irrinki, A. Morampudi, and R. K. Surapani.
+Conformal prediction for network intrusion triage and analysis of unseen attack families.
+\textit{Discover Informatics}, 2026.
+\url{https://doi.org/10.1007/s44564-026-00033-y}.
+
+\bibitem{ding2023}
+T. Ding, A. N. Angelopoulos, S. Bates, M. I. Jordan, and R. J. Tibshirani.
+Class-conditional conformal prediction with many classes.
+In \textit{Advances in Neural Information Processing Systems}, 2023.
+\url{https://arxiv.org/abs/2306.09335}.
+
+\bibitem{guo2017}
+C. Guo, G. Pleiss, Y. Sun, and K. Q. Weinberger.
+On calibration of modern neural networks.
+In \textit{Proceedings of the International Conference on Machine Learning}, 2017.
+\url{https://proceedings.mlr.press/v70/guo17a.html}.
+
+\bibitem{repository}
+\textit{Cybersecurity-Attack-Prediction}. Project repository.
+\url{https://github.com/BlitzExp/Cybersecurity-Attack-Prediction}.
+
+\end{thebibliography}
+
+\end{document}

@@ -1,0 +1,330 @@
+{
+  "dataset": {
+    "archive_sha256": "037d0a76de0542ceed2de99aefffdd76560a1483d010eba22e487b887cdef5f9",
+    "classes": [
+      "Benign",
+      "DDoS",
+      "DoS",
+      "MITM",
+      "MQTT",
+      "Recon"
+    ],
+    "columns": [
+      "ACK Flag Count",
+      "Active Max",
+      "Active Mean",
+      "Active Min",
+      "Active Std",
+      "Average Packet Size",
+      "Bwd Bulk Rate Avg",
+      "Bwd Bytes/Bulk Avg",
+      "Bwd Header Length",
+      "Bwd IAT Max",
+      "Bwd IAT Mean",
+      "Bwd IAT Min",
+      "Bwd IAT Std",
+      "Bwd IAT Total",
+      "Bwd Init Win Bytes",
+      "Bwd Packet Length Max",
+      "Bwd Packet Length Mean",
+      "Bwd Packet Length Min",
+      "Bwd Packet Length Std",
+      "Bwd Packet/Bulk Avg",
+      "Bwd Packets/s",
+      "Bwd Segment Size Avg",
+      "CWR Flag Count",
+      "Down/Up Ratio",
+      "Dst Port",
+      "ECE Flag Count",
+      "FIN Flag Count",
+      "FWD Init Win Bytes",
+      "Flow Bytes/s",
+      "Flow Duration",
+      "Flow IAT Max",
+      "Flow IAT Mean",
+      "Flow IAT Min",
+      "Flow IAT Std",
+      "Flow Packets/s",
+      "Fwd Act Data Pkts",
+      "Fwd Header Length",
+      "Fwd IAT Max",
+      "Fwd IAT Mean",
+      "Fwd IAT Min",
+      "Fwd IAT Std",
+      "Fwd IAT Total",
+      "Fwd PSH Flags",
+      "Fwd Packet Length Max",
+      "Fwd Packet Length Mean",
+      "Fwd Packet Length Min",
+      "Fwd Packet Length Std",
+      "Fwd Packets/s",
+      "Fwd Seg Size Min",
+      "Fwd Segment Size Avg",
+      "Fwd URG Flags",
+      "Idle Max",
+      "Idle Mean",
+      "Idle Min",
+      "Idle Std",
+      "PSH Flag Count",
+      "Packet Length Max",
+      "Packet Length Mean",
+      "Packet Length Min",
+      "Packet Length Std",
+      "Packet Length Variance",
+      "RST Flag Count",
+      "SYN Flag Count",
+      "Src Port",
+      "Subflow Bwd Bytes",
+      "Subflow Bwd Packets",
+      "Subflow Fwd Bytes",
+      "Subflow Fwd Packets",
+      "Total Bwd packets",
+      "Total Fwd Packet",
+      "Total Length of Bwd Packet",
+      "Total Length of Fwd Packet",
+      "URG Flag Count"
+    ],
+    "scenarios": [
+      {
+        "name": "Benign Traffic",
+        "class_id": 0,
+        "n": 32620
+      },
+      {
+        "name": "DDoS ICMP Flood",
+        "class_id": 1,
+        "n": 2552
+      },
+      {
+        "name": "DDoS UDP Flood",
+        "class_id": 1,
+        "n": 2576
+      },
+      {
+        "name": "DoS ICMP Flood",
+        "class_id": 2,
+        "n": 2107
+      },
+      {
+        "name": "DoS TCP Flood",
+        "class_id": 2,
+        "n": 2106916
+      },
+      {
+        "name": "DoS UDP Flood",
+        "class_id": 2,
+        "n": 3115
+      },
+      {
+        "name": "MITM ARP Spoofing",
+        "class_id": 3,
+        "n": 1053
+      },
+      {
+        "name": "MQTT DDoS Publish Flood",
+        "class_id": 4,
+        "n": 357309
+      },
+      {
+        "name": "MQTT DoS Connect Flood",
+        "class_id": 4,
+        "n": 238031
+      },
+      {
+        "name": "MQTT DoS Publish Flood",
+        "class_id": 4,
+        "n": 953
+      },
+      {
+        "name": "MQTT Malformed",
+        "class_id": 4,
+        "n": 2246
+      },
+      {
+        "name": "Recon OS Scan",
+        "class_id": 5,
+        "n": 85317
+      },
+      {
+        "name": "Recon Ping Sweep",
+        "class_id": 5,
+        "n": 71
+      },
+      {
+        "name": "Recon Port Scan",
+        "class_id": 5,
+        "n": 485522
+      },
+      {
+        "name": "Recon Vulnerability Scan",
+        "class_id": 5,
+        "n": 8321
+      }
+    ]
+  },
+  "config": {
+    "seeds": [
+      42,
+      43,
+      44
+    ],
+    "test_fraction": 0.2,
+    "calibration_fraction_of_development": 0.2,
+    "oof_folds": 3,
+    "xgboost": {
+      "tree_method": "hist",
+      "n_estimators": 24,
+      "max_depth": 5,
+      "learning_rate": 0.2,
+      "max_bin": 64,
+      "min_child_weight": 1
+    },
+    "meta_max_iter": 2000,
+    "configurations": {
+      "C1": {
+        "multipliers": {},
+        "smote": {},
+        "mondrian": false
+      },
+      "C2": {
+        "multipliers": {
+          "MITM": 10
+        },
+        "smote": {},
+        "mondrian": true
+      },
+      "C3": {
+        "multipliers": {
+          "MITM": 5,
+          "DDoS": 3
+        },
+        "smote": {},
+        "mondrian": true
+      },
+      "C4": {
+        "multipliers": {},
+        "smote": {
+          "DDoS": 20000,
+          "MITM": 10000
+        },
+        "mondrian": true
+      }
+    },
+    "smote_neighbors": 5,
+    "alpha": 0.05,
+    "fallback_min_probability": 0.55,
+    "calibration_bins": 15,
+    "grouped_configuration": "C4",
+    "grouped_seed": 42,
+    "holdouts": {
+      "icmp": [
+        "DDoS ICMP Flood",
+        "DoS ICMP Flood",
+        "MQTT Malformed",
+        "Recon Vulnerability Scan"
+      ],
+      "udp": [
+        "DDoS UDP Flood",
+        "DoS UDP Flood",
+        "MQTT DoS Publish Flood",
+        "Recon OS Scan"
+      ]
+    }
+  },
+  "environment": {
+    "platform": "macOS-27.0.1-arm64-arm-64bit-Mach-O",
+    "python": "3.14.7",
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "scipy": "1.18.1",
+    "scikit-learn": "1.9.1",
+    "imbalanced-learn": "0.14.2",
+    "xgboost": "3.4.1"
+  },
+  "views": {
+    "Time": [
+      "Active Max",
+      "Active Mean",
+      "Active Min",
+      "Active Std",
+      "Bwd IAT Max",
+      "Bwd IAT Mean",
+      "Bwd IAT Min",
+      "Bwd IAT Std",
+      "Bwd IAT Total",
+      "Flow Duration",
+      "Flow IAT Max",
+      "Flow IAT Mean",
+      "Flow IAT Min",
+      "Flow IAT Std",
+      "Fwd IAT Max",
+      "Fwd IAT Mean",
+      "Fwd IAT Min",
+      "Fwd IAT Std",
+      "Fwd IAT Total",
+      "Idle Max",
+      "Idle Mean",
+      "Idle Min",
+      "Idle Std"
+    ],
+    "Volume": [
+      "Average Packet Size",
+      "Bwd Bytes/Bulk Avg",
+      "Bwd Header Length",
+      "Bwd Init Win Bytes",
+      "Bwd Packet Length Max",
+      "Bwd Packet Length Mean",
+      "Bwd Packet Length Min",
+      "Bwd Packet Length Std",
+      "Bwd Packet/Bulk Avg",
+      "Bwd Packets/s",
+      "Bwd Segment Size Avg",
+      "FWD Init Win Bytes",
+      "Flow Bytes/s",
+      "Flow Packets/s",
+      "Fwd Header Length",
+      "Fwd Packet Length Max",
+      "Fwd Packet Length Mean",
+      "Fwd Packet Length Min",
+      "Fwd Packet Length Std",
+      "Fwd Packets/s",
+      "Fwd Seg Size Min",
+      "Fwd Segment Size Avg",
+      "Packet Length Max",
+      "Packet Length Mean",
+      "Packet Length Min",
+      "Packet Length Std",
+      "Packet Length Variance",
+      "Subflow Bwd Bytes",
+      "Subflow Bwd Packets",
+      "Subflow Fwd Bytes",
+      "Subflow Fwd Packets",
+      "Total Bwd packets",
+      "Total Fwd Packet",
+      "Total Length of Bwd Packet",
+      "Total Length of Fwd Packet"
+    ],
+    "Flags": [
+      "ACK Flag Count",
+      "CWR Flag Count",
+      "ECE Flag Count",
+      "FIN Flag Count",
+      "Fwd PSH Flags",
+      "Fwd URG Flags",
+      "PSH Flag Count",
+      "RST Flag Count",
+      "SYN Flag Count",
+      "URG Flag Count"
+    ],
+    "Network": [
+      "Down/Up Ratio",
+      "Dst Port",
+      "Src Port"
+    ],
+    "Other": [
+      "Bwd Bulk Rate Avg",
+      "Fwd Act Data Pkts"
+    ]
+  },
+  "xgboost_threads": 3
+}

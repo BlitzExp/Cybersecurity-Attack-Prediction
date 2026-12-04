@@ -1,0 +1,91 @@
+HISTORICAL PROJECT NOTES (original evaluation)
+Use README.md for the revised protocol and the verified experiment commands.
+
+================================================================================
+PROJECT: MULTI-VIEW STACKING INTRUSION DETECTION SYSTEM (IDS)
+================================================================================
+This repository contains the data, source code, execution logs, and documentation 
+for a Machine Learning pipeline designed to classify network traffic anomalies 
+using CICFlowMeter features and Conformal Prediction.
+
+================================================================================
+DIRECTORY STRUCTURE & FILE DESCRIPTIONS
+================================================================================
+
+Incertidumbre/
+├── Instructions.txt                  <- This file. Readme and project map.
+│
+├── Codigo/                           <- Source code and execution environments.
+│   ├── requirements.txt              <- Python dependencies (pip install -r requirements.txt).
+│   ├── count_and_group.py            <- Preprocessing: Analyzes and groups dataset distributions.
+│   ├── data_profiling.py             <- Preprocessing: Generates the HTML EDA reports.
+│   ├── delete_constant_columns.py    <- Preprocessing: Drops 0-variance CICFlowMeter columns.
+│   ├── test_and_train.py             <- Preprocessing: Handles data merging and initial splitting.
+│   ├── modelos.py                    <- Legacy/Phase 1 baseline model script.
+│   ├── modelosv2.py                  <- Iteration 1: Baseline Multi-View Stacking (No Mods).
+│   ├── modelosv2.1.py                <- Iteration 2: Class Weights applied (MITM x10).
+│   ├── modelosv2.1.1.py              <- Iteration 3: Class Weights adjusted (MITM x5, DDoS x3).
+│   ├── modelosv2.2.py                <- Iteration 4: (FINAL) SMOTE + Mondrian Conformal Prediction.
+│   ├── Model Brains/
+│   │    ├── ids_crepes_multivista_v2.joblib      <- Baseline model export.
+│   │    ├── ids_crepes_multivista_v2.1.joblib    <- Paranoia model (10x MITM penalty).
+│   │    ├── ids_crepes_multivista_v2.1.1.joblib  <- Adjusted penalty model.
+│   │    └── ids_crepes_multivista_v2.2.joblib    <- WINNING MODEL (SMOTE trained).
+│   │
+│   └── Results Runs/                 <- Raw console output logs from the experiments.
+│        ├── reportBenign_v2.txt
+│        ├── reportDDoS_v2.txt
+│        ├── reportDoS_v2.txt
+│        ├── MITM_Mod_CW_test_v2.1.txt
+│        ├── Mod2_CW_MITM_Run_v2.1.1.txt
+│        └── SMOTE_NO_MOD_CW_run_v2.2.txt
+│
+├── Dataset/                          <- Raw and processed data files.
+│   ├── archive.zip                   <- The original, unprocessed network traffic dataset.
+│   ├── datasetcleaned.zip            <- The preprocessed dataset ready for model ingestion.
+│   ├── 1-s2.0-S29497...main.pdf      <- Reference academic paper / documentation.
+│   │
+│   └── Report HTML/                  <- Automated Exploratory Data Analysis (EDA) reports.
+│        ├── Report_Benign Traffic.html
+│        ├── Report_DDoS ICMP Flood.html
+│        ├── Report_MITM ARP Spoofing.html
+│        └── [Various other attack profile reports]
+│
+└── Documentacion/                    <- Project documentation and visual aids.
+     ├── ids_analysis.md               <- Master thesis/documentation detailing the architecture.
+     ├── Notas 17-03-2026.docx         <- Engineering meeting notes and drafts.
+     │
+     └── Graficas/                     <- Performance visualization charts.
+          ├── grafica_macro_f1.png      <- Compares the overall health of the model per iteration.
+          ├── grafica_master_ddos_mitm.png <- Comprehensive F1/Precision/Recall chart.
+          ├── grafica_mitm_ddos.png     <- Trade-off visualization between False Positives/Negatives.
+          └── grafica_velocidad_conforme.png <- Proof of Mondrian CP computational efficiency.
+
+
+
+================================================================================
+HOW TO RECREATE THE EXPERIMENT (EXECUTION GUIDE)
+================================================================================
+
+1. ENVIRONMENT SETUP:
+   It is highly recommended to run this on a headless Linux environment to maximize 
+   available RAM for XGBoost matrix operations. 
+   - Activate your Python virtual environment.
+   - Run: `pip install -r Codigo/requirements.txt`
+
+2. DATA PREPARATION:
+   - Ensure `datasetcleaned.zip` is unzipped into the `Dataset/` directory.
+   - If running the scripts on a new machine, open the respective `modelosv2*.py` 
+     file and update the dataset routing variable to point to your local `.csv` files.
+
+3. TESTING THE ITERATIONS:
+   To observe how the different data handling methodologies affected the model's logic, 
+   execute the scripts in order. 
+   - You can test live predictions by modifying the `renglon_prueba` variable inside 
+     the scripts to point to a specific type of attack in the test set. Watch the 
+     Multi-View breakdown and the Conformal Calibrator react in real-time.
+
+4. PRODUCTION DEPLOYMENT:
+   If you wish to bypass training and immediately deploy the IDS for live traffic 
+   classification, load the `ids_crepes_multivista_v2.2.joblib` file using the 
+   `joblib.load()` function in your production pipeline.

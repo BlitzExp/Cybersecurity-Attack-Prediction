@@ -1,0 +1,103 @@
+[*] Leyendo archivos y asignando etiquetas...
+[*] Dataset Maestro creado con 3328709 renglones.
+
+[*] Eliminando columnas no numéricas o identificadores: ['Timestamp', 'Flow ID', 'Dst IP', 'Src IP', 'Etiqueta_String']
+[*] Mapeo final de clases: {'Benign': np.int64(0), 'DDoS': np.int64(1), 'DoS': np.int64(2), 'MITM': np.int64(3), 'MQTT': np.int64(4), 'Recon': np.int64(5)}
+
+[*] Distribución de columnas por vista:
+    Tiempo: 23 columnas
+    Volumen: 35 columnas
+    Flags: 10 columnas
+    Red: 3 columnas
+    Otros: 5 columnas
+
+[*] Aplicando Split Estratificado (El dataset está agrupado por archivos, necesitamos revolver para no perder clases)...
+    Train: 2662967 | Test: 665742
+
+[*] Liberando memoria RAM de los datasets originales...
+[*] Aplicando SMOTE para inyectar datos sintéticos a clases minoritarias...
+[*] Tamaño del set de entrenamiento TRAS el SMOTE: 2688022 renglones.
+
+[*] OOF set (entrenamiento base + meta): 2150418 muestras
+[*] Calibración conforme: 537604 muestras
+
+[*] Buscando mejores hiperparámetros XGBoost con RandomizedSearch (vista Volumen)...
+Fitting 3 folds for each of 5 candidates, totalling 15 fits
+[*] Mejores hiperparámetros encontrados: {'n_estimators': 200, 'min_child_weight': 1, 'max_depth': 9, 'learning_rate': 0.2}
+
+[*] Entrenando modelos base con OOF cross-fitting...
+  -> Vista: Tiempo
+  -> Vista: Volumen
+  -> Vista: Flags
+  -> Vista: Red
+  -> Vista: Otros
+
+[*] Entrenando Metamodelo (Regresión Logística)...
+[*] Calibrando ConformalClassifier sobre fold reservado (Mondrian)...
+
+=== Reporte de Clasificación del Ensamble ===
+              precision    recall  f1-score   support
+
+      Benign       0.94      0.98      0.96      6524
+        DDoS       0.45      0.90      0.60      1026
+         DoS       1.00      1.00      1.00    422428
+        MITM       0.41      0.51      0.45       210
+        MQTT       1.00      1.00      1.00    119708
+       Recon       1.00      1.00      1.00    115846
+
+    accuracy                           1.00    665742
+   macro avg       0.80      0.90      0.83    665742
+weighted avg       1.00      1.00      1.00    665742
+
+
+[+] Analizando nuevo flujo interceptado...
+    - Vista Tiempo: MQTT (63.2%)
+    - Vista Volumen: MITM (99.7%)
+    - Vista Flags: MQTT (82.9%)
+    - Vista Red: MITM (99.9%)
+    - Vista Otros: Recon (33.1%)
+    [DEBUG] P-values: [0.0053 0.0421 0.0028 0.1868 0.0002 0.0014]
+
+[=== VEREDICTO (base 95% | usada 95%) ===]
+-> Predicción Tradicional : MITM
+-> Conjunto Conforme      : ['MITM']
+-> ESTADO: [VERDE]    Incertidumbre baja. El modelo está seguro.
+
+[*] Calculando métricas de eficiencia conforme sobre X_test...
+[*] Conformal base: 665742 muestras, conf=0.95, batch_size=50000
+    [Batch] 50000/665742 (7.5%) | 756 filas/s | ETA 13.6 min
+    [Batch] 100000/665742 (15.0%) | 759 filas/s | ETA 12.4 min
+    [Batch] 150000/665742 (22.5%) | 761 filas/s | ETA 11.3 min
+    [Batch] 200000/665742 (30.0%) | 762 filas/s | ETA 10.2 min
+    [Batch] 250000/665742 (37.6%) | 763 filas/s | ETA 9.1 min
+    [Batch] 300000/665742 (45.1%) | 764 filas/s | ETA 8.0 min
+    [Batch] 350000/665742 (52.6%) | 764 filas/s | ETA 6.9 min
+    [Batch] 400000/665742 (60.1%) | 763 filas/s | ETA 5.8 min
+    [Batch] 450000/665742 (67.6%) | 764 filas/s | ETA 4.7 min
+    [Batch] 500000/665742 (75.1%) | 763 filas/s | ETA 3.6 min
+    [Batch] 550000/665742 (82.6%) | 763 filas/s | ETA 2.5 min
+    [Batch] 600000/665742 (90.1%) | 762 filas/s | ETA 1.4 min
+    [Batch] 650000/665742 (97.6%) | 763 filas/s | ETA 0.3 min
+    [Batch] 665742/665742 (100.0%) | 763 filas/s | ETA 0.0 min
+[*] Conformal base completado en 14.5 min
+[*] Refinando 32814 vacíos con confianza 0.92...
+[*] Conformal refinado conf=0.92: 32814 muestras, conf=0.92, batch_size=50000
+    [Batch] 32814/32814 (100.0%) | 752 filas/s | ETA 0.0 min
+[*] Conformal refinado conf=0.92 completado en 0.7 min
+[*] Refinando 32814 vacíos con confianza 0.90...
+[*] Conformal refinado conf=0.90: 32814 muestras, conf=0.90, batch_size=50000
+    [Batch] 32814/32814 (100.0%) | 756 filas/s | ETA 0.0 min
+[*] Conformal refinado conf=0.90 completado en 0.7 min
+[*] Fallback top-1 aplicado en 32650 muestras (p >= 0.55).
+
+[=== REPORTE DE EFICIENCIA CONFORME (Confianza: 95%) ===]
+-> Cobertura Empírica           : 99.86%  (debe ser >= 95%)
+-> Criterio N (Set Size Avg)    : 1.0086 etiquetas/alerta
+-> Criterio M (Conjuntos >1)    : 0.38%
+-> Criterio E (Exceso Promedio) : 0.0088
+-> Conjuntos Exactos (size=1)   : 99.60%
+-> Conjuntos Vacíos  (OOD)      : 0.02%
+-> Fallback top-1 aplicado      : 4.90%
+-> Confianza usada promedio     : 94.75%
+
+[+] Cerebro exportado como 'ids_crepes_multivista_v2.2.joblib'
