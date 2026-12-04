@@ -22,6 +22,8 @@ The reporting command writes the CSVs to `Results/` and creates `Results/figures
 
 Clone the repository and install the Python 3.14 dependencies from `Codigo/requirements.txt` in a virtual environment. On macOS, XGBoost also needs the OpenMP runtime (for example, Homebrew's `libomp`).
 
+To run the workflow interactively, open [Reproduce.ipynb](Reproduce.ipynb) in Jupyter or VS Code with the repository root as the working directory and select that environment as the kernel. Run all cells to test the code, rerun the experiments, and generate the reports. Set `rerun_experiments = False` in the first code cell to regenerate reports from the saved runs.
+
 The clone includes the exact cleaned archive used in the experiments, split into three files totaling 214 MiB. On first use, the runner assembles `Dataset/datasetcleaned.zip`, checks its SHA-256, and caches a roughly 1 GB numeric matrix. Allow about 1.5 GiB of working space in addition to Git's history. Use `--archive` to supply an alternate ZIP. The [dataset publisher](https://www.unb.ca/cic/datasets/tabular-iot-attack-2024.html) describes the original collection.
 
     python -m unittest discover -s Codigo -p test_revision.py
